@@ -1,169 +1,559 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Power-BI-Controlling-Dashboard | Case Study – Pham Tuyet Ngan Vo</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #16202a;
-      --muted: #556270;
-      --accent: #0f4c81;
-      --accent-2: #0097a7;
-      --warn: #b42318;
-      --ok: #067647;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 24px 16px 56px;
-    }
-    .container { max-width: 1080px; margin: 0 auto; }
-    header {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 22px;
-    }
-    header p.meta { opacity: 0.9; font-size: 0.92rem; margin-top: 6px; }
-    .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .btn {
-      display: inline-block;
-      background: #fff;
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-    .btn:hover { background: #e8f1f8; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .kpi-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 1.55rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
-    .kpi-sub { font-size: 0.85rem; color: var(--muted); }
-    h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--accent); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    th { background: #f8fafc; font-weight: 600; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 7px; }
-    .neg { color: var(--warn); font-weight: 600; }
-    .pos { color: var(--ok); font-weight: 600; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan-Ist- und Margenanalyse eines Automobilzulieferers | Power-BI-Controlling-Case-Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+:root{
+  --paper:#F6F7F9;
+  --ink:#12263F;
+  --mute:#5B6676;
+  --rule:#D5DBE5;
+  --panel:#EAEFF5;
+  --fav:#0B7A75;
+  --unf:#B3402A;
+  --el:#4FC3DC;
+  --ba:#A97BC9;
+  --me:#A8A8A8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1726;--ink:#E7ECF4;--mute:#9AA7BA;--rule:#2A3A52;--panel:#16223A;--fav:#3CC4BC;--unf:#F08A72;color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1726;--ink:#E7ECF4;--mute:#9AA7BA;--rule:#2A3A52;--panel:#16223A;--fav:#3CC4BC;--unf:#F08A72;color-scheme:dark
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+
+/* Top Navigation Bar */
+.topbar{
+  border-bottom:1px solid var(--rule);
+  padding:.75rem 0;
+  font-size:.88rem;
+}
+.topbar .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.brand{
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.brand span{color:var(--mute);font-weight:400}
+.controls{display:flex;align-items:center;gap:.5rem}
+.lang-btn{
+  background:transparent;
+  border:1px solid var(--rule);
+  color:var(--mute);
+  padding:.25rem .6rem;
+  font:600 .82rem "IBM Plex Sans",sans-serif;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.lang-btn.active{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+.lang-btn:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+
+/* Typography */
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.9rem);letter-spacing:-.01em}
+h2{font-size:1.5rem;margin-bottom:.9rem}
+h3{font-size:1.15rem;margin:1.8rem 0 .5rem}
+p{margin:.5rem 0;max-width:72ch}
+
+/* Hero */
+.hero{padding:clamp(2rem,5.5vw,3.8rem) 0 2.5rem;border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:end}
+.kicker{
+  font-size:.82rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--fav);
+  margin-bottom:.6rem;
+}
+.lead{font-size:1.1rem;margin-top:1rem}
+.meta{color:var(--mute);font-size:.92rem}
+
+/* Report Tables */
+.rep{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--panel)}
+.rep caption{caption-side:top;text-align:left;font-weight:600;padding:.6rem .8rem;background:var(--ink);color:var(--paper)}
+th,td{padding:.52rem .75rem;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:.83rem}
+tr.total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:2px solid var(--ink)}
+.fav{color:var(--fav);font-weight:600}
+.unf{color:var(--unf);font-weight:600}
+
+/* Sections & KPIs */
+section{padding:2.6rem 0;border-bottom:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1.2rem 1.5rem;margin:1.5rem 0 0;padding:0}
+.facts div{border-top:2px solid var(--ink);padding-top:.55rem}
+.facts dt{font:600 1.65rem/1.15 "IBM Plex Serif",Georgia,serif;margin:0}
+.facts dd{margin:.25rem 0 0;color:var(--mute);font-size:.9rem}
+
+/* Horizontal Margin Bars */
+.bars{margin:1.1rem 0;display:grid;gap:.65rem;max-width:36rem}
+.bar{display:grid;grid-template-columns:6.8rem 1fr 4.4rem;align-items:center;gap:.75rem;font-size:.95rem}
+.bar i{display:block;height:1.15rem}
+.bar .el{background:var(--el)}.bar .ba{background:var(--ba)}.bar .me{background:var(--me)}
+.bar b{text-align:right}
+
+/* SVG Chart */
+figure{margin:1.4rem 0}
+figcaption{color:var(--mute);font-size:.88rem;margin-top:.45rem}
+svg{width:100%;height:auto;display:block;max-width:46rem}
+svg .gl line{stroke:var(--rule);stroke-width:1}
+svg text{fill:var(--mute);font:11px "IBM Plex Sans",sans-serif}
+svg .el{fill:var(--el)}svg .ba{fill:var(--ba)}svg .me{fill:var(--me)}
+svg .pk{fill:var(--ink)}svg .pt{fill:var(--ink);font-weight:600}
+.key{display:flex;gap:1.2rem;font-size:.88rem;color:var(--mute);margin:.3rem 0}
+.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;background:var(--c);vertical-align:-1px}
+
+/* Grids & Tables */
+.scroll{overflow-x:auto;margin-top:.8rem}
+.data-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.data-table caption{text-align:left;font-weight:600;padding:.45rem 0;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.two table{width:100%;border-collapse:collapse;font-size:.92rem}
+.two caption{text-align:left;font-weight:600;padding:.45rem 0}
+
+/* Tags & Lists */
+.pages,.tools{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.pages li,.tools li{border:1px solid var(--rule);padding:.25rem .7rem;font-size:.9rem;background:var(--panel)}
+.rec-list{margin:.8rem 0 0;padding-left:1.2rem;display:grid;gap:.65rem;max-width:72ch}
+.rec-list li strong{color:var(--ink)}
+
+/* Architecture Box */
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.arch-card{background:var(--panel);padding:1rem 1.2rem;border-left:3px solid var(--ink)}
+.arch-card h4{margin:0 0 .4rem;font-size:.95rem;font-weight:600}
+.arch-card p{font-size:.9rem;margin:0;color:var(--mute)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:var(--paper);padding:.1rem .3rem;border:1px solid var(--rule)}
+
+/* Download Buttons */
+.dl-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.dl-row a,.dl a{
+  display:inline-block;
+  padding:.52rem .95rem;
+  border:2px solid var(--ink);
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.92rem;
+  transition:background .15s ease,color .15s ease;
+}
+.dl-row a.primary{background:var(--ink);color:var(--paper)}
+.dl-row a.primary:hover{background:var(--fav);border-color:var(--fav);color:#fff}
+.dl-row a:not(.primary):hover,.dl a:hover{background:var(--ink);color:var(--paper)}
+.dl-row a:focus-visible,.dl a:focus-visible{outline:3px solid var(--fav);outline-offset:2px}
+.dl{display:grid;gap:1rem;margin-top:1rem}
+.dl div{display:grid;grid-template-columns:16rem 1fr;gap:1rem;align-items:center;border-top:1px solid var(--rule);padding-top:1rem}
+.dl span{color:var(--mute);font-size:.92rem}
+
+.contact{font-size:1.05rem}
+footer{padding:1.6rem 0 2.4rem;color:var(--mute);font-size:.88rem}
+
+@media (max-width:780px){
+  .hero .wrap,.two,.arch-grid{grid-template-columns:1fr}
+  .bar{grid-template-columns:5.8rem 1fr 3.8rem}
+  .dl div{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Power-BI-Controlling-Dashboard</h1>
-      <p class="meta">Plan-Ist- und Margenanalyse eines europäischen Automobilzulieferers · Pham Tuyet Ngan Vo · Power BI, DAX, Excel, PowerPoint</p>
-      <div class="downloads">
-        <a class="btn" href="files/G-6.pdf" download>Download Case Study (PDF)</a>
-        <a class="btn" href="files/BIC_Dashboard.pbix" download>Download Power BI (.pbix)</a>
-        <a class="btn" href="files/BIC_PowerPoint_StA_2.pptx" download>Download Präsentation (.pptx)</a>
-      </div>
-    </header>
 
-    <section class="kpi-grid">
-      <div class="card">
-        <div class="kpi-label">Auftragseingang (OI 2023–2032)</div>
-        <div class="kpi-value">24,2 Mrd. €</div>
-        <div class="kpi-sub">EBIT 2,46 Mrd. € · ROS 10,2% · 40 Projekte</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Ist-Ergebnis 2024</div>
-        <div class="kpi-value">2,18 Mrd. €</div>
-        <div class="kpi-sub">EBIT 182 Mio. € · ROS 8,3% (2023: 1,61 Mrd. €)</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Materialkostenquote Ist 2024</div>
-        <div class="kpi-value">52,1%</div>
-        <div class="kpi-sub">1,14 Mrd. € Ist (OI Material: 13,1 Mrd. € / 54,1%)</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Struktur &amp; Regionen</div>
-        <div class="kpi-value">3 Org · 7 OEM</div>
-        <div class="kpi-sub">Asien 40,55% · Amerika 31,22% · Europa 28,23%</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Geschäftsbereiche im Auftragseingang (OI 2023–2032)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Einheit</th>
-            <th>OI-Umsatz (Anteil)</th>
-            <th>OI-EBIT (Anteil)</th>
-            <th>Materialkosten (Anteil)</th>
-            <th>OI-Marge</th>
-            <th>Volumen (Anteil)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Electronics</strong></td>
-            <td>12,3 Mrd. € (50,8%)</td>
-            <td>1,37 Mrd. € (55,8%)</td>
-            <td>6,7 Mrd. € (51,0%)</td>
-            <td class="pos">11,2%</td>
-            <td>158,8 Mio. (87%)</td>
-          </tr>
-          <tr>
-            <td><strong>Battery</strong></td>
-            <td>7,9 Mrd. € (32,6%)</td>
-            <td>0,92 Mrd. € (37,3%)</td>
-            <td>4,5 Mrd. € (34,7%)</td>
-            <td class="pos">11,6%</td>
-            <td>5,6 Mio. (3%)</td>
-          </tr>
-          <tr>
-            <td><strong>Mechanics</strong></td>
-            <td>4,0 Mrd. € (16,6%)</td>
-            <td>0,17 Mrd. € (6,9%)</td>
-            <td>1,9 Mrd. € (14,3%)</td>
-            <td class="neg">4,2% (Ist 2024: -3,26%)</td>
-            <td>18,6 Mio. (10%)</td>
-          </tr>
-          <tr>
-            <td><strong>Gesamt</strong></td>
-            <td><strong>24,2 Mrd. € (100%)</strong></td>
-            <td><strong>2,46 Mrd. € (100%)</strong></td>
-            <td><strong>13,1 Mrd. € (100%)</strong></td>
-            <td><strong>10,2%</strong></td>
-            <td><strong>183,0 Mio. (100%)</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>Zentrale Erkenntnisse &amp; Handlungsempfehlungen</h2>
-      <ul>
-        <li><strong>Ergebnistreiber &amp; Lebenszyklus:</strong> Electronics und Battery liefern 93,1% des OI-EBIT; der OI-Umsatz erreicht 2029 mit 3,52 Mrd. € seinen Höhepunkt und sinkt bis 2032 auf 0,44 Mrd. € (37% stammen aus erwartetem OI 2025–2028).</li>
-        <li><strong>Mechanics-Risiko:</strong> Alle 12 Mechanics-Projekte liegen im OI bei 2,1–5,5% Marge; im Ist beträgt der ROS -4,78% (2023) und -3,26% (2024) bei 51,7% Kosten außerhalb des Materials.</li>
-        <li><strong>Plan-Ist &amp; Konzentration:</strong> Ist-EBIT übertrifft Plan_2023 (+18,53% kumuliert: +43,4 Mio. €) und Plan_2024 (+23,67%: +34,8 Mio. €), getragen von Electronics; Top-3-Kunden (Toyota, Stellantis, VW) verursachen 54,05% der Materialkosten, Top-3-Vertrieb (Bowers, Mccray, Wong) 52,4% des Umsatzes.</li>
-      </ul>
-    </section>
+<nav class="topbar" aria-label="Language and Portfolio Navigation">
+  <div class="wrap">
+    <div class="brand">Pham Tuyet Ngan Vo <span>· Business Intelligence &amp; Controlling</span></div>
+    <div class="controls">
+      <button type="button" class="lang-btn active" data-lang-btn="de" aria-pressed="true">DE</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
-</body>
-</html>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker" data-i18n="kicker">Power-BI-Controlling-Case-Study · Automotive</div>
+      <h1 data-i18n="hero_title">Plan-Ist- und Margenanalyse eines Automobilzulieferers</h1>
+      <p class="lead" data-i18n="hero_lead">Ein integriertes Power-BI-Controlling-Dashboard zur Steuerung von Auftragseingang (Order Intake), rollierender 5-Jahres-Planung und Ist-Ergebnissen über 40 Serienprojekte. Es zeigt, wo das Betriebsergebnis (EBIT) entsteht, wo strukturelle Kostenrisiken liegen und wie belastbar die Unternehmensplanung ist.</p>
+      <p class="meta" data-i18n="hero_meta">Studienarbeit im 4er-Team · Modul: Business Intelligence in Controlling · Tools: Power BI, DAX, Power Query, Excel, PowerPoint</p>
+      <div class="dl-row">
+        <a href="files/BIC_Dashboard.pbix" download class="primary" data-i18n="btn_pbix">Power BI (.pbix) herunterladen</a>
+        <a href="files/BIC_PowerPoint_StA.pptx" download data-i18n="btn_pptx">Präsentation (.pptx)</a>
+        <a href="files/Case_Study_Controlling_Dashboard.pdf" download data-i18n="btn_pdf">Case Study (PDF)</a>
+      </div>
+    </div>
+
+    <table class="rep">
+      <caption data-i18n="hero_cap">Abweichungsbericht 2023–2024 (vs. Plan_2023)</caption>
+      <thead>
+        <tr>
+          <th data-i18n="th_kpi">Kennzahl</th>
+          <th data-i18n="th_plan">Plan</th>
+          <th data-i18n="th_act">Ist</th>
+          <th data-i18n="th_var">Abw. %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="row_sales">Umsatz (Sales)</td>
+          <td>3,69 Mrd. €</td>
+          <td>3,79 Mrd. €</td>
+          <td class="fav">+2,55 %</td>
+        </tr>
+        <tr>
+          <td data-i18n="row_mat">Materialkosten</td>
+          <td>1,92 Mrd. €</td>
+          <td>1,98 Mrd. €</td>
+          <td class="unf">+3,32 %</td>
+        </tr>
+        <tr class="total">
+          <td>EBIT</td>
+          <td>234 Mio. €</td>
+          <td>278 Mio. €</td>
+          <td class="fav">+18,53 %</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</header>
+
+<main>
+  <!-- 1. AUSGANGSLAGE & KPI OVERVIEW -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec1_title">1. Ausgangslage &amp; Steuerungsfragen</h2>
+      <p data-i18n="sec1_p">Ein projektgetriebener europäischer Automobilzulieferer mit drei Geschäftsbereichen (Electronics, Battery, Mechanics) beliefert sieben globale OEM-Kunden in Europa, Asien und Amerika. Mehrjährige Produktlebenszyklen (2023–2032) erfordern eine konsistente Verzahnung von Vertriebspipeline, Mittelfristplanung und operativem Ergebniscontrolling. Das Dashboard beantwortet für Management und CFO vier Kernfragen: Wo entsteht das Betriebsergebnis? Wo liegen strukturelle Margen- und Konzentrationsrisiken? Wie verlässlich sind die Planversionen gegenüber Ist und Auftragseingang? Welche Maßnahmen folgen daraus?</p>
+      <dl class="facts">
+        <div><dt>24,2 Mrd. €</dt><dd data-i18n="kpi1">Auftragseingang (OI) 2023–2032</dd></div>
+        <div><dt>2,46 Mrd. €</dt><dd data-i18n="kpi2">OI-EBIT (Umsatzrendite / ROS 10,2 %)</dd></div>
+        <div><dt>13,1 Mrd. €</dt><dd data-i18n="kpi3">OI-Materialkosten (54,1 % vom Umsatz)</dd></div>
+        <div><dt>40 Projekte</dt><dd data-i18n="kpi4">7 OEM-Kunden · 3 Einheiten · 10 Vertriebs-MA</dd></div>
+        <div><dt>2,18 Mrd. €</dt><dd data-i18n="kpi5">Ist-Umsatz 2024 (EBIT 182 Mio. € · ROS 8,3 %)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. ZENTRALE CONTROLLING-ERGEBNISSE -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec2_title">2. Kernergebnisse der Portfolio- &amp; Margenanalyse</h2>
+
+      <h3 data-i18n="sub2_1">Ergebnisträger vs. strukturelles Margenproblem</h3>
+      <p data-i18n="p2_1">Electronics (55,8 % des OI-EBIT; 1,37 Mrd. €) und Battery (37,3 %; 0,92 Mrd. €) erwirtschaften gemeinsam 93,1 % des gesamten Auftragseingangs-EBIT. Mechanics erreicht im Auftragseingang durchschnittlich nur 4,2 % EBIT-Marge (0,17 Mrd. € bei 4,0 Mrd. € Umsatz), wobei sämtliche 12 Projekte zwischen 2,1 % und 5,5 % liegen. Im Ist-Geschäftsjahr 2024 rutschte Mechanics aufgrund hoher operativer Kosten außerhalb des Materials (51,7 % vom Umsatz) mit einem ROS von −3,26 % tief in die Verlustzone.</p>
+
+      <div class="bars" role="img" aria-label="OI EBIT-Marge: Electronics 11,2 Prozent, Battery 11,6 Prozent, Mechanics 4,2 Prozent">
+        <div class="bar"><span>Electronics</span><i class="el" style="width:93%"></i><b>11,2 %</b></div>
+        <div class="bar"><span>Battery</span><i class="ba" style="width:96%"></i><b>11,6 %</b></div>
+        <div class="bar"><span>Mechanics</span><i class="me" style="width:35%"></i><b>4,2 %</b></div>
+      </div>
+      <p class="meta" data-i18n="bar_meta">EBIT-Marge (ROS) im Auftragseingang 2023–2032. Umsatzanteile: Electronics 50,8 % (12,3 Mrd. €), Battery 32,6 % (7,9 Mrd. €), Mechanics 16,6 % (4,0 Mrd. €).</p>
+
+      <h3 data-i18n="sub2_2">Produktlebenszyklus, Serienauslauf &amp; Planungsgenauigkeit</h3>
+      <p data-i18n="p2_2">Der Umsatz im Auftragseingang steigt bis 2029 auf den Höchstwert von 3,52 Mrd. € und fällt anschließend durch auslaufende Serienproduktionen (Mechanics ab 2030 vollständig, Electronics −35 % im Jahr 2030) bis 2032 auf 0,44 Mrd. € ab. Zudem stammen 37 % des OI-Umsatzes aus Projekten mit erwartetem Auftragseingang erst zwischen 2025 und 2028. Im Ist-Vergleich 2023–2024 liegt der realisierte Umsatz bei 82–83 % des Auftragseingangs (kumulierte Lücke −786 Mio. €), während die Unternehmensplanung konservativ bei rund 80 % des OI angesetzt wurde.</p>
+
+      <figure>
+        <div class="key"><span style="--c:var(--el)">Electronics</span><span style="--c:var(--ba)">Battery</span><span style="--c:var(--me)">Mechanics</span></div>
+        <svg viewBox="0 0 640 250" role="img" aria-label="Umsatz im Auftragseingang je Einheit 2023 bis 2032 in Milliarden Euro, Höhepunkt 2029 bei 3,52 Milliarden Euro">
+          <g class="gl">
+            <line x1="44" x2="628" y1="170.0" y2="170.0"/><text x="38" y="173.0" text-anchor="end">1</text>
+            <line x1="44" x2="628" y1="118.0" y2="118.0"/><text x="38" y="121.0" text-anchor="end">2</text>
+            <line x1="44" x2="628" y1="66.0" y2="66.0"/><text x="38" y="69.0" text-anchor="end">3</text>
+            <line x1="44" x2="628" y1="14.0" y2="14.0"/><text x="38" y="17.0" text-anchor="end">4</text>
+          </g>
+          <polygon class="el" points="44.0,169.6 108.9,140.9 173.8,139.9 238.7,148.6 303.6,147.1 368.4,134.4 433.3,125.2 498.2,159.0 563.1,200.5 628.0,216.7 628.0,222.0 563.1,222.0 498.2,222.0 433.3,222.0 368.4,222.0 303.6,222.0 238.7,222.0 173.8,222.0 108.9,222.0 44.0,222.0"/>
+          <polygon class="ba" points="44.0,148.7 108.9,112.6 173.8,111.9 238.7,121.0 303.6,118.6 368.4,93.7 433.3,48.0 498.2,69.1 563.1,148.9 628.0,199.0 628.0,216.7 563.1,200.5 498.2,159.0 433.3,125.2 368.4,134.4 303.6,147.1 238.7,148.6 173.8,139.9 108.9,140.9 44.0,169.6"/>
+          <polygon class="me" points="44.0,120.6 108.9,85.6 173.8,87.8 238.7,84.9 303.6,67.6 368.4,60.3 433.3,39.2 498.2,68.8 563.1,148.9 628.0,199.0 628.0,199.0 563.1,148.9 498.2,69.1 433.3,48.0 368.4,93.7 303.6,118.6 238.7,121.0 173.8,111.9 108.9,112.6 44.0,148.7"/>
+          <g class="gl">
+            <text x="44.0" y="242" text-anchor="middle">2023</text>
+            <text x="108.9" y="242" text-anchor="middle">2024</text>
+            <text x="173.8" y="242" text-anchor="middle">2025</text>
+            <text x="238.7" y="242" text-anchor="middle">2026</text>
+            <text x="303.6" y="242" text-anchor="middle">2027</text>
+            <text x="368.4" y="242" text-anchor="middle">2028</text>
+            <text x="433.3" y="242" text-anchor="middle">2029</text>
+            <text x="498.2" y="242" text-anchor="middle">2030</text>
+            <text x="563.1" y="242" text-anchor="middle">2031</text>
+            <text x="628.0" y="242" text-anchor="middle">2032</text>
+          </g>
+          <circle cx="433.3" cy="39.2" r="3" class="pk"/>
+          <text class="pt" x="425.3" y="31.2" text-anchor="end">2029: 3,52 Mrd. €</text>
+          <circle cx="628.0" cy="199.0" r="3" class="pk"/>
+          <text class="pt" x="624.0" y="190.0" text-anchor="end">2032: 0,44 Mrd. €</text>
+          <text class="gl2" x="44" y="10">Mrd. €</text>
+        </svg>
+        <figcaption data-i18n="fig_cap">Umsatz im Auftragseingang (OI) je Geschäftseinheit 2023–2032 in Mrd. €.</figcaption>
+      </figure>
+
+      <h3 data-i18n="sub2_3">Kunden-, Regional- und Vertriebsstruktur</h3>
+      <p data-i18n="p2_3">Regional ist Asien mit 40,55 % Umsatzanteil, 45 % EBIT-Anteil und 11,4 % ROS der ertragsstärkste Markt (vor Amerika mit 31,22 % und Europa mit 28,23 % Umsatzanteil). Auf Kundenebene führen Toyota (4,58 Mrd. € Umsatz; 488 Mio. € EBIT), Stellantis (4,33 Mrd. €; 467 Mio. €) und VW (4,19 Mrd. €; 397 Mio. €); zusammen verursachen sie 54,05 % der gesamten Materialkosten. Im Vertrieb erzielen die Top-3-Mitarbeitenden (Bowers, Mccray, Wong) 52,4 % des Umsatzes, wobei die Betriebszugehörigkeit stark mit dem Umsatz korreliert (r = 0,96), die Anzahl der Schulungsstunden jedoch nicht (r = −0,07).</p>
+    </div>
+  </section>
+
+  <!-- 3. PLAN-IST-ABWEICHUNGSANALYSE & MARGEN -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec3_title">3. Plan-Ist-Abweichungsanalyse &amp; Rentabilität (2023–2024)</h2>
+      <p data-i18n="sec3_intro">Die Abweichungslogik folgt dem Controlling-Standard <strong>Abweichung = Ist − Plan</strong> auf strikt periodengleicher Basis (Plan_2023 für 2023–2024; Plan_2024 für 2024). Bei Umsatz und EBIT signalisieren positive Werte eine Planübererfüllung (grün), bei Materialkosten hingegen ungeplante Mehrkosten (rot).</p>
+
+      <div class="two scroll">
+        <table>
+          <caption data-i18n="cap_p23">Gesamtvergleich: Plan_2023 (2023–2024)</caption>
+          <thead>
+            <tr>
+              <th data-i18n="th_kpi2">Kennzahl</th>
+              <th data-i18n="th_plan2">Plan</th>
+              <th data-i18n="th_act2">Ist</th>
+              <th data-i18n="th_diff">Abw. abs.</th>
+              <th>Abw. %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="r_sales">Umsatz</td>
+              <td>3,69 Mrd. €</td>
+              <td>3,79 Mrd. €</td>
+              <td class="fav">+94,3 Mio. €</td>
+              <td class="fav">+2,55 %</td>
+            </tr>
+            <tr>
+              <td data-i18n="r_mat">Material</td>
+              <td>1,92 Mrd. €</td>
+              <td>1,98 Mrd. €</td>
+              <td class="unf">+63,6 Mio. €</td>
+              <td class="unf">+3,32 %</td>
+            </tr>
+            <tr class="total">
+              <td>EBIT</td>
+              <td>234 Mio. €</td>
+              <td>278 Mio. €</td>
+              <td class="fav">+43,4 Mio. €</td>
+              <td class="fav">+18,53 %</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption data-i18n="cap_p24">Gesamtvergleich: Plan_2024 (nur 2024)</caption>
+          <thead>
+            <tr>
+              <th data-i18n="th_kpi3">Kennzahl</th>
+              <th data-i18n="th_plan3">Plan</th>
+              <th data-i18n="th_act3">Ist</th>
+              <th data-i18n="th_diff2">Abw. abs.</th>
+              <th>Abw. %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="r_sales2">Umsatz</td>
+              <td>2,15 Mrd. €</td>
+              <td>2,18 Mrd. €</td>
+              <td class="fav">+34,0 Mio. €</td>
+              <td class="fav">+1,58 %</td>
+            </tr>
+            <tr>
+              <td data-i18n="r_mat2">Material</td>
+              <td>1,11 Mrd. €</td>
+              <td>1,14 Mrd. €</td>
+              <td class="unf">+27,3 Mio. €</td>
+              <td class="unf">+2,46 %</td>
+            </tr>
+            <tr class="total">
+              <td>EBIT</td>
+              <td>147 Mio. €</td>
+              <td>182 Mio. €</td>
+              <td class="fav">+34,8 Mio. €</td>
+              <td class="fav">+23,67 %</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 data-i18n="sub3_1">Aufgliederung nach Geschäftsbereichen (Plan-Ist &amp; Margen)</h3>
+      <div class="scroll">
+        <table class="data-table">
+          <caption data-i18n="cap_bu">Abweichungen (vs. Plan_2023 / Plan_2024) sowie Bruttomarge und Umsatzrendite (ROS)</caption>
+          <thead>
+            <tr>
+              <th data-i18n="th_bu">Einheit</th>
+              <th data-i18n="th_s_var">Umsatz Abw. (P23 / P24)</th>
+              <th data-i18n="th_m_var">Material Abw. (P23 / P24)</th>
+              <th data-i18n="th_e_var">EBIT Abw. (P23 / P24)</th>
+              <th data-i18n="th_gm">Bruttomarge Ist 24 (vs. P24)</th>
+              <th data-i18n="th_ros">ROS Ist 24 (vs. P24)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Electronics</strong></td>
+              <td class="unf">−1,35 % / −1,96 %</td>
+              <td class="fav">−1,96 % / −1,96 %</td>
+              <td class="fav">+71,7 / +46,0 Mio. €</td>
+              <td>49,63 % (49,63 %)</td>
+              <td class="fav">12,92 % (9,51 %)</td>
+            </tr>
+            <tr>
+              <td><strong>Battery</strong></td>
+              <td class="fav">+12,20 % / +8,70 %</td>
+              <td class="unf">+12,18 % / +8,70 %</td>
+              <td class="fav">+0,8 / +0,2 Mio. €</td>
+              <td>39,94 % (39,94 %)</td>
+              <td class="unf">3,19 % (3,39 %)</td>
+            </tr>
+            <tr>
+              <td><strong>Mechanics</strong></td>
+              <td class="fav">+8,04 % / +9,29 %</td>
+              <td class="unf">+12,66 % / +13,41 %</td>
+              <td class="unf">−29,2 / −11,5 Mio. €</td>
+              <td class="unf">48,48 % (50,36 %)</td>
+              <td class="unf">−3,26 % (−0,54 %)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta" data-i18n="bu_note">Hinweis: Electronics kompensiert einen leichten Umsatzrückgang durch Materialeinsparungen (−23,8 Mio. € vs. Plan_2023) und erzielt einen deutlichen EBIT-Zuwachs (+32,39 % vs. Plan_2023). Mechanics verzeichnet hingegen in beiden Ist-Jahren operative Verluste (Ist 2023: −21 Mio. €; Ist 2024: −14 Mio. € gegenüber geplanten −3 bzw. −2 Mio. €).</p>
+    </div>
+  </section>
+
+  <!-- 4. DATENMODELL & BI-ARCHITEKTUR -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec4_title">4. Datenmodell, DAX-Logik &amp; Dashboard-Architektur</h2>
+      <p data-i18n="sec4_p">Das Power-BI-Datenmodell basiert auf einem mehrdimensionalen Star-/Snowflake-Schema zur sauberen Trennung unterschiedlicher Zeitgranularitäten (10-Jahres-Auftragseingang vs. rollierende 5-Jahres-Pläne vs. Ist-Perioden).</p>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h4 data-i18n="arch1_t">Fakten- &amp; Dimensionstabellen</h4>
+          <p data-i18n="arch1_p">3 Faktentabellen: <code>Fct_Value</code> (Auftragseingang 2023–2032), <code>Fct_Act_Sales-EBIT-Mat</code> (Ist 2023–2024) und <code>Fct_Plan_Sales-EBIT-Mat</code> (Plan_2023 &amp; Plan_2024), verknüpft über <code>Dim_Kunden</code>, <code>Dim_Mitarbeiter</code>, <code>Dim_Org</code>, <code>Dim_Years</code> und <code>Dim_Version</code>.</p>
+        </div>
+        <div class="arch-card">
+          <h4 data-i18n="arch2_t">Controlling-Measures in DAX</h4>
+          <p data-i18n="arch2_p">Dynamische KPI-Berechnung für <code>ROS = EBIT / Umsatz</code>, <code>Materialkostenquote = Material / Umsatz</code>, <code>Bruttomarge = (Umsatz − Material) / Umsatz</code> sowie periodengleiche Plan-Ist-Deltas (<code>Ist − Plan</code> ausschließlich für Jahre mit vorliegenden Ist- und Planwerten).</p>
+        </div>
+      </div>
+
+      <h3 data-i18n="sub4_1">10 Berichtsseiten im Power-BI-Dashboard</h3>
+      <ul class="pages">
+        <li>Overview</li>
+        <li>Business Units</li>
+        <li>Material</li>
+        <li>Customers</li>
+        <li>Employees</li>
+        <li>Sales Performance</li>
+        <li>Plan-Act Sales</li>
+        <li>Plan-Act Material</li>
+        <li>Plan-Act EBIT</li>
+        <li>Gross Margin - ROS</li>
+      </ul>
+      <ul class="tools">
+        <li>Power BI Desktop</li>
+        <li>DAX</li>
+        <li>Power Query (ETL)</li>
+        <li>Excel</li>
+        <li>PowerPoint</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. HANDLUNGSEMPFEHLUNGEN -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec5_title">5. Handlungsempfehlungen für das Management</h2>
+      <ul class="rec-list" id="rec-list">
+        <li><strong>Folgeprojekte für Electronics und Battery akquirieren:</strong> Frühzeitige Vertriebs- und Entwicklungsinitiativen starten, um den ab 2030 einsetzenden Serienauslauf und den Umsatzrückgang von 3,52 Mrd. € (2029) auf 0,44 Mrd. € (2032) auszugleichen.</li>
+        <li><strong>Sanierung oder Portfolioentscheidung bei Mechanics:</strong> Operative Kosten außerhalb des Materials (51,7 % vom Umsatz) gezielt senken oder strukturell defizitäre Produktlinien (Ist-ROS −3,26 % in 2024) bereinigen.</li>
+        <li><strong>Materialeinkauf und Lieferketten optimieren:</strong> Material ist mit 52,1 % des Ist-Umsatzes 2024 (54,1 % im OI) der größte Kostenblock; Bündelungseffekte und Lieferantenverhandlungen insbesondere in Asien (40,65 % der Materialkosten) nutzen.</li>
+        <li><strong>Kunden- und Vertriebskonzentration reduzieren:</strong> Die hohe Abhängigkeit von den Top-3-OEMs (54,05 % der Materialkosten) und den Top-3-Vertriebsmitarbeitenden (52,4 % des Umsatzes) durch gezielte Marktoffensiven und strukturierte Mentoring-Programme abbauen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. DOWNLOADS FÜR HR & FACHBEREICH -->
+  <section id="downloads">
+    <div class="wrap">
+      <h2 data-i18n="sec6_title">6. Projektdateien &amp; Downloads</h2>
+      <p class="meta" data-i18n="sec6_sub">Alle Originaldateien des Projekts zur detaillierten Prüfung des Datenmodells, der DAX-Formeln und der Management-Präsentation:</p>
+      <div class="dl">
+        <div>
+          <a href="files/BIC_Dashboard.pbix" download data-i18n="dl_pbix_btn">Power-BI-Datei (.pbix)</a>
+          <span data-i18n="dl_pbix_desc">Vollständiges interaktives Dashboard mit allen 10 Berichtsseiten, Datenmodell und DAX-Measures (Power BI Desktop).</span>
+        </div>
+        <div>
+          <a href="files/BIC_PowerPoint_StA.pptx" download data-i18n="dl_pptx_btn">Präsentation (.pptx)</a>
+          <span data-i18n="dl_pptx_desc">Abschlusspräsentation der Studienarbeit mit Dashboard-Visualisierungen und Management-Fazit (13 Folien).</span>
+        </div>
+        <div>
+          <a href="files/Case_Study_Controlling_Dashboard.pdf" download data-i18n="dl_pdf_btn">Case Study (PDF)</a>
+          <span data-i18n="dl_pdf_desc">Ausführliche schriftliche Fallstudie mit allen Kennzahlentabellen, Abweichungsanalysen und Methodikhinweisen (7 Seiten).</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. KONTAKT -->
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="sec7_title">Kontakt</h2>
+      <p class="contact">Pham Tuyet Ngan Vo · <a href="mailto:deine.email@beispiel.de" style="color:var(--ink)">[E-Mail-Adresse einfügen]</a> · <a href="#" style="color:var(--ink)">[LinkedIn-Profil einfügen]</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="footer_txt">Alle Kennzahlen stammen unmittelbar aus dem zugrunde liegenden Power-BI-Controlling-Modell (Auftragseingang 2023–2032, Ist 2023–2024, Plan_2023 und Plan_2024). Stand: November 2026.</div>
+</footer>
+
+<script>
+const translations = {
+  de: {
+    kicker: "Power-BI-Controlling-Case-Study · Automotive",
+    hero_title: "Plan-Ist- und Margenanalyse eines Automobilzulieferers",
+    hero_lead: "Ein integriertes Power-BI-Controlling-Dashboard zur Steuerung von Auftragseingang (Order Intake), rollierender 5-Jahres-Planung und Ist-Ergebnissen über 40 Serienprojekte. Es zeigt, wo das Betriebsergebnis (EBIT) entsteht, wo strukturelle Kostenrisiken liegen und wie belastbar die Unternehmensplanung ist.",
+    hero_meta: "Studienarbeit im 4er-Team · Modul: Business Intelligence in Controlling · Tools: Power BI, DAX, Power Query, Excel, PowerPoint",
+    btn_pbix: "Power BI (.pbix) herunterladen",
+    btn_pptx: "Präsentation (.pptx)",
+    btn_pdf: "Case Study (PDF)",
+    hero_cap: "Abweichungsbericht 2023–2024 (vs. Plan_2023)",
+    th_kpi: "Kennzahl", th_plan: "Plan", th_act: "Ist", th_var: "Abw. %",
+    row_sales: "Umsatz (Sales)", row_mat: "Materialkosten",
+    sec1_title: "1. Ausgangslage & Steuerungsfragen",
+    sec1_p: "Ein projektgetriebener europäischer Automobilzulieferer mit drei Geschäftsbereichen (Electronics, Battery, Mechanics) beliefert sieben globale OEM-Kunden in Europa, Asien und Amerika. Mehrjährige Produktlebenszyklen (2023–2032) erfordern eine konsistente Verzahnung von Vertriebspipeline, Mittelfristplanung und operativem Ergebniscontrolling. Das Dashboard beantwortet für Management und CFO vier Kernfragen: Wo entsteht das Betriebsergebnis? Wo liegen strukturelle Margen- und Konzentrationsrisiken? Wie verlässlich sind die Planversionen gegenüber Ist und Auftragseingang? Welche Maßnahmen folgen daraus?",
+    kpi1: "Auftragseingang (OI) 2023–2032",
+    kpi2: "OI-EBIT (Umsatzrendite / ROS 10,2 %)",
+    kpi3: "OI-Materialkosten (54,1 % vom Umsatz)",
+    kpi4: "7 OEM-Kunden · 3 Einheiten · 10 Vertriebs-MA",
+    kpi5: "Ist-Umsatz 2024 (EBIT 182 Mio. € · ROS 8,3 %)",
+    sec2_title: "2. Kernergebnisse der Portfolio- & Margenanalyse",
+    sub2_1: "Ergebnisträger vs. strukturelles Margenproblem",
+    p2_1: "Electronics (55,8 % des OI-EBIT; 1,37 Mrd. €) und Battery (37,3 %; 0,92 Mrd. €) erwirtschaften gemeinsam 93,1 % des gesamten Auftragseingangs-EBIT. Mechanics erreicht im Auftragseingang durchschnittlich nur 4,2 % EBIT-Marge (0,17 Mrd. € bei 4,0 Mrd. € Umsatz), wobei sämtliche 12 Projekte zwischen 2,1 % und 5,5 % liegen. Im Ist-Geschäftsjahr 2024 rutschte Mechanics aufgrund hoher operativer Kosten außerhalb des Materials (51,7 % vom Umsatz) mit einem ROS von −3,26 % tief in die Verlustzone.",
+    bar_meta: "EBIT-Marge (ROS) im Auftragseingang 2023–2032. Umsatzanteile: Electronics 50,8 % (12,3 Mrd. €), Battery 32,6 % (7,9 Mrd. €), Mechanics 16,6 % (4,0 Mrd. €).",
+    sub2_2: "Produktlebenszyklus, Serienauslauf & Planungsgenauigkeit",
