@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plan-Ist- und Margenanalyse eines Automobilzulieferers | Power-BI-Controlling-Case-Study</title>
+<title>Controlling &amp; BI Case Study | Pham Tuyet Ngan Vo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
@@ -22,74 +22,65 @@
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px)
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0E1726;--ink:#E7ECF4;--mute:#9AA7BA;--rule:#2A3A52;--panel:#16223A;--fav:#3CC4BC;--unf:#F08A72;color-scheme:dark
+    --paper:#0E1726;
+    --ink:#E7ECF4;
+    --mute:#9AA7BA;
+    --rule:#2A3A52;
+    --panel:#16223A;
+    --fav:#3CC4BC;
+    --unf:#F08A72;
+    color-scheme:dark;
   }
 }
-:root[data-theme="dark"]{
-  --paper:#0E1726;--ink:#E7ECF4;--mute:#9AA7BA;--rule:#2A3A52;--panel:#16223A;--fav:#3CC4BC;--unf:#F08A72;color-scheme:dark
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html[lang="de"] [lang="en"],html[lang="en"] [lang="de"]{display:none}
 *,*::before,*::after{box-sizing:inherit}
 body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
-  font:400 1rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  font-variant-numeric:tabular-nums
+  font:400 1rem/1.62 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
 }
 .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.01em}
+h2{font-size:1.55rem;margin-bottom:.9rem}
+h3{font-size:1.15rem;margin:1.75rem 0 .45rem}
+p{margin:.55rem 0;max-width:72ch}
 
-/* Top Navigation Bar */
+/* Top Navigation & Language Switcher */
 .topbar{
-  border-bottom:1px solid var(--rule);
-  padding:.75rem 0;
-  font-size:.88rem;
-}
-.topbar .wrap{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:1rem;
   flex-wrap:wrap;
+  gap:.8rem;
+  padding-top:1rem;
 }
-.brand{
-  font-weight:600;
-  letter-spacing:.02em;
-  color:var(--ink);
-}
-.brand span{color:var(--mute);font-weight:400}
-.controls{display:flex;align-items:center;gap:.5rem}
-.lang-btn{
+.nav-links{display:flex;flex-wrap:wrap;gap:1.1rem;font-size:.9rem;font-weight:500}
+.nav-links a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.lang-group{display:flex;gap:.4rem}
+.lang-group button{
+  font:600 .85rem "IBM Plex Sans",sans-serif;
+  padding:.3rem .75rem;
+  border:2px solid var(--ink);
   background:transparent;
-  border:1px solid var(--rule);
-  color:var(--mute);
-  padding:.25rem .6rem;
-  font:600 .82rem "IBM Plex Sans",sans-serif;
+  color:var(--ink);
   cursor:pointer;
-  transition:all .15s ease;
 }
-.lang-btn.active{
-  background:var(--ink);
-  color:var(--paper);
-  border-color:var(--ink);
-}
-.lang-btn:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+.lang-group button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lang-group button:focus-visible,.dl a:focus-visible,.contact-box a:focus-visible{outline:3px solid var(--fav);outline-offset:2px}
 
-/* Typography */
-h1,h2,h3{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
-h1{font-size:clamp(1.9rem,4.6vw,2.9rem);letter-spacing:-.01em}
-h2{font-size:1.5rem;margin-bottom:.9rem}
-h3{font-size:1.15rem;margin:1.8rem 0 .5rem}
-p{margin:.5rem 0;max-width:72ch}
-
-/* Hero */
-.hero{padding:clamp(2rem,5.5vw,3.8rem) 0 2.5rem;border-bottom:2px solid var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:end}
-.kicker{
+/* Hero Section */
+.hero{padding:0 0 2.6rem;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  display:inline-block;
   font-size:.82rem;
   font-weight:600;
   text-transform:uppercase;
@@ -97,463 +88,633 @@ p{margin:.5rem 0;max-width:72ch}
   color:var(--fav);
   margin-bottom:.6rem;
 }
-.lead{font-size:1.1rem;margin-top:1rem}
-.meta{color:var(--mute);font-size:.92rem}
+.hero .grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:2.5rem;
+  align-items:end;
+  padding-top:clamp(1.4rem,4vw,2.6rem);
+}
+.lead{font-size:1.12rem;margin-top:1rem;color:var(--ink)}
+.meta{color:var(--mute);font-size:.92rem;margin-top:.8rem}
+.hero-jump{margin-top:1.1rem;font-size:.92rem}
+.hero-jump a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* Report Tables */
-.rep{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--panel)}
-.rep caption{caption-side:top;text-align:left;font-weight:600;padding:.6rem .8rem;background:var(--ink);color:var(--paper)}
-th,td{padding:.52rem .75rem;text-align:right;border-bottom:1px solid var(--rule)}
+/* Tables */
+.rep{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--panel)}
+.rep caption{
+  caption-side:top;
+  text-align:left;
+  font-weight:600;
+  padding:.65rem .85rem;
+  background:var(--ink);
+  color:var(--paper);
+}
+th,td{padding:.52rem .8rem;text-align:right;border-bottom:1px solid var(--rule)}
 th:first-child,td:first-child{text-align:left}
-th{font-weight:600;color:var(--mute);font-size:.83rem}
-tr.total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:2px solid var(--ink)}
+th{font-weight:600;color:var(--mute);font-size:.85rem}
+.n{white-space:nowrap}
 .fav{color:var(--fav);font-weight:600}
 .unf{color:var(--unf);font-weight:600}
 
-/* Sections & KPIs */
+/* Sections & Cards */
 section{padding:2.6rem 0;border-bottom:1px solid var(--rule)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1.2rem 1.5rem;margin:1.5rem 0 0;padding:0}
+.facts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
+  gap:1.2rem 1.5rem;
+  margin:1.5rem 0 0;
+  padding:0;
+}
 .facts div{border-top:2px solid var(--ink);padding-top:.55rem}
 .facts dt{font:600 1.65rem/1.15 "IBM Plex Serif",Georgia,serif;margin:0}
 .facts dd{margin:.25rem 0 0;color:var(--mute);font-size:.9rem}
 
-/* Horizontal Margin Bars */
-.bars{margin:1.1rem 0;display:grid;gap:.65rem;max-width:36rem}
-.bar{display:grid;grid-template-columns:6.8rem 1fr 4.4rem;align-items:center;gap:.75rem;font-size:.95rem}
-.bar i{display:block;height:1.15rem}
-.bar .el{background:var(--el)}.bar .ba{background:var(--ba)}.bar .me{background:var(--me)}
-.bar b{text-align:right}
+/* Role & Methodology Grid */
+.role-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:2rem;
+  margin-top:1.2rem;
+}
+.box{
+  background:var(--panel);
+  border:1px solid var(--rule);
+  padding:1.25rem 1.35rem;
+}
+.box h3{margin-top:0;font-size:1.1rem}
+.badge-own{
+  display:inline-block;
+  font-size:.76rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:.15rem .5rem;
+  background:var(--ink);
+  color:var(--paper);
+  margin-right:.4rem;
+  vertical-align:1px;
+}
+.badge-co{
+  display:inline-block;
+  font-size:.76rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:.15rem .5rem;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  margin-right:.4rem;
+  vertical-align:1px;
+}
+.badge-team{
+  display:inline-block;
+  font-size:.76rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:.15rem .5rem;
+  border:1px solid var(--mute);
+  color:var(--mute);
+  margin-right:.4rem;
+  vertical-align:1px;
+}
 
-/* SVG Chart */
-figure{margin:1.4rem 0}
-figcaption{color:var(--mute);font-size:.88rem;margin-top:.45rem}
-svg{width:100%;height:auto;display:block;max-width:46rem}
+/* Rationale Callout */
+.rationale{
+  background:var(--panel);
+  border-left:3px solid var(--fav);
+  padding:.85rem 1.15rem;
+  margin:1rem 0 1.6rem;
+  font-size:.93rem;
+  max-width:74ch;
+}
+.rationale strong{color:var(--ink)}
+
+/* Figures & SVG */
+figure{margin:1.3rem 0 .6rem}
+figcaption{color:var(--mute);font-size:.89rem;margin-top:.45rem}
+svg{width:100%;height:auto;display:block;max-width:45rem}
 svg .gl line{stroke:var(--rule);stroke-width:1}
 svg text{fill:var(--mute);font:11px "IBM Plex Sans",sans-serif}
 svg .el{fill:var(--el)}svg .ba{fill:var(--ba)}svg .me{fill:var(--me)}
-svg .pk{fill:var(--ink)}svg .pt{fill:var(--ink);font-weight:600}
-.key{display:flex;gap:1.2rem;font-size:.88rem;color:var(--mute);margin:.3rem 0}
-.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;background:var(--c);vertical-align:-1px}
+svg .lb{fill:var(--ink)}svg .ac{fill:var(--ink)}svg .oi{fill:var(--ba)}
+svg .p1{fill:var(--me)}svg .p2{fill:var(--el)}svg .fv{fill:var(--fav)}svg .uf{fill:var(--unf)}
+svg .ln{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+svg .zl{stroke:var(--ink);stroke-width:1}
+svg .pk{fill:var(--ink)}
+svg text.pt{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:1.1rem;font-size:.88rem;color:var(--mute);margin:.3rem 0}
+.key>span::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;background:var(--c);vertical-align:-1px}
 
-/* Grids & Tables */
-.scroll{overflow-x:auto;margin-top:.8rem}
-.data-table{width:100%;border-collapse:collapse;font-size:.92rem}
-.data-table caption{text-align:left;font-weight:600;padding:.45rem 0;color:var(--ink)}
+/* Layout Helpers */
+.scroll{overflow-x:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.two table{width:100%;border-collapse:collapse;font-size:.92rem}
-.two caption{text-align:left;font-weight:600;padding:.45rem 0}
-
-/* Tags & Lists */
+.two table,.scroll>table{width:100%;border-collapse:collapse;font-size:.94rem}
+caption{text-align:left;font-weight:600;padding:.45rem 0}
+.defs{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.4rem;margin:1.1rem 0;font-size:.95rem}
+.defs dt{font-weight:600}
+.defs dd{margin:0;color:var(--mute)}
+.rec{padding-left:1.25rem;max-width:72ch}
+.rec li{margin:.45rem 0}
 .pages,.tools{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
 .pages li,.tools li{border:1px solid var(--rule);padding:.25rem .7rem;font-size:.9rem;background:var(--panel)}
-.rec-list{margin:.8rem 0 0;padding-left:1.2rem;display:grid;gap:.65rem;max-width:72ch}
-.rec-list li strong{color:var(--ink)}
+.pages li.mine{border-color:var(--ink);font-weight:600}
 
-/* Architecture Box */
-.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
-.arch-card{background:var(--panel);padding:1rem 1.2rem;border-left:3px solid var(--ink)}
-.arch-card h4{margin:0 0 .4rem;font-size:.95rem;font-weight:600}
-.arch-card p{font-size:.9rem;margin:0;color:var(--mute)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:var(--paper);padding:.1rem .3rem;border:1px solid var(--rule)}
-
-/* Download Buttons */
-.dl-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
-.dl-row a,.dl a{
+/* Single Downloads Section */
+.dl{display:grid;gap:1rem;margin-top:1.1rem}
+.dl div{
+  display:grid;
+  grid-template-columns:16.5rem 1fr;
+  gap:1.1rem;
+  align-items:center;
+  border-top:1px solid var(--rule);
+  padding-top:1rem;
+}
+.dl a{
   display:inline-block;
-  padding:.52rem .95rem;
+  text-align:center;
+  padding:.55rem .95rem;
   border:2px solid var(--ink);
   color:var(--ink);
   text-decoration:none;
   font-weight:600;
-  font-size:.92rem;
-  transition:background .15s ease,color .15s ease;
+  font-size:.94rem;
 }
-.dl-row a.primary{background:var(--ink);color:var(--paper)}
-.dl-row a.primary:hover{background:var(--fav);border-color:var(--fav);color:#fff}
-.dl-row a:not(.primary):hover,.dl a:hover{background:var(--ink);color:var(--paper)}
-.dl-row a:focus-visible,.dl a:focus-visible{outline:3px solid var(--fav);outline-offset:2px}
-.dl{display:grid;gap:1rem;margin-top:1rem}
-.dl div{display:grid;grid-template-columns:16rem 1fr;gap:1rem;align-items:center;border-top:1px solid var(--rule);padding-top:1rem}
-.dl span{color:var(--mute);font-size:.92rem}
+.dl a:hover{background:var(--ink);color:var(--paper)}
+.dl span{color:var(--mute);font-size:.93rem}
 
-.contact{font-size:1.05rem}
-footer{padding:1.6rem 0 2.4rem;color:var(--mute);font-size:.88rem}
+/* Contact & Footer */
+.contact-box{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem 1.4rem;
+  align-items:center;
+  font-size:1.05rem;
+  margin-top:.6rem;
+}
+.contact-box a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.dd{margin:1.1rem 0;border:1px solid var(--rule)}
+.dd summary{cursor:pointer;padding:.6rem .85rem;font-weight:600;background:var(--panel)}
+.dd summary:focus-visible{outline:3px solid var(--fav);outline-offset:2px}
+.dd>*:not(summary){margin:.85rem}
+footer{padding:1.6rem 0 2.5rem;color:var(--mute);font-size:.88rem}
 
 @media (max-width:780px){
-  .hero .wrap,.two,.arch-grid{grid-template-columns:1fr}
-  .bar{grid-template-columns:5.8rem 1fr 3.8rem}
+  .hero .grid,.two,.role-grid{grid-template-columns:1fr}
   .dl div{grid-template-columns:1fr}
+  .defs{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<nav class="topbar" aria-label="Language and Portfolio Navigation">
-  <div class="wrap">
-    <div class="brand">Pham Tuyet Ngan Vo <span>· Business Intelligence &amp; Controlling</span></div>
-    <div class="controls">
-      <button type="button" class="lang-btn active" data-lang-btn="de" aria-pressed="true">DE</button>
-      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-    </div>
-  </div>
-</nav>
-
 <header class="hero">
   <div class="wrap">
-    <div>
-      <div class="kicker" data-i18n="kicker">Power-BI-Controlling-Case-Study · Automotive</div>
-      <h1 data-i18n="hero_title">Plan-Ist- und Margenanalyse eines Automobilzulieferers</h1>
-      <p class="lead" data-i18n="hero_lead">Ein integriertes Power-BI-Controlling-Dashboard zur Steuerung von Auftragseingang (Order Intake), rollierender 5-Jahres-Planung und Ist-Ergebnissen über 40 Serienprojekte. Es zeigt, wo das Betriebsergebnis (EBIT) entsteht, wo strukturelle Kostenrisiken liegen und wie belastbar die Unternehmensplanung ist.</p>
-      <p class="meta" data-i18n="hero_meta">Studienarbeit im 4er-Team · Modul: Business Intelligence in Controlling · Tools: Power BI, DAX, Power Query, Excel, PowerPoint</p>
-      <div class="dl-row">
-        <a href="files/BIC_Dashboard.pbix" download class="primary" data-i18n="btn_pbix">Power BI (.pbix) herunterladen</a>
-        <a href="files/BIC_PowerPoint_StA.pptx" download data-i18n="btn_pptx">Präsentation (.pptx)</a>
-        <a href="files/Case_Study_Controlling_Dashboard.pdf" download data-i18n="btn_pdf">Case Study (PDF)</a>
+    <div class="topbar">
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#role"><span lang="de">Projekt &amp; Rolle</span><span lang="en">Project &amp; Role</span></a>
+        <a href="#key-findings"><span lang="de">Zentrale Analysen</span><span lang="en">Key Analyses</span></a>
+        <a href="#thinking"><span lang="de">Datenlogik &amp; Methodik</span><span lang="en">Data Logic &amp; Mindset</span></a>
+        <a href="#downloads">Downloads</a>
+        <a href="#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang-group" role="group" aria-label="Sprache / Language">
+        <button type="button" data-l="de" aria-pressed="true">DE</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
       </div>
     </div>
 
-    <table class="rep">
-      <caption data-i18n="hero_cap">Abweichungsbericht 2023–2024 (vs. Plan_2023)</caption>
-      <thead>
-        <tr>
-          <th data-i18n="th_kpi">Kennzahl</th>
-          <th data-i18n="th_plan">Plan</th>
-          <th data-i18n="th_act">Ist</th>
-          <th data-i18n="th_var">Abw. %</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-i18n="row_sales">Umsatz (Sales)</td>
-          <td>3,69 Mrd. €</td>
-          <td>3,79 Mrd. €</td>
-          <td class="fav">+2,55 %</td>
-        </tr>
-        <tr>
-          <td data-i18n="row_mat">Materialkosten</td>
-          <td>1,92 Mrd. €</td>
-          <td>1,98 Mrd. €</td>
-          <td class="unf">+3,32 %</td>
-        </tr>
-        <tr class="total">
-          <td>EBIT</td>
-          <td>234 Mio. €</td>
-          <td>278 Mio. €</td>
-          <td class="fav">+18,53 %</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="grid">
+      <div>
+        <span class="eyebrow"><span lang="de">Portfolio Case Study · Business Intelligence in Controlling</span><span lang="en">Portfolio Case Study · Business Intelligence in Controlling</span></span>
+        <h1><span lang="de">Plan-Ist- und Margenanalyse eines Automobilzulieferers</span><span lang="en">Plan vs. Actual &amp; Margin Analysis of an Automotive Supplier</span></h1>
+        <p class="lead"><span lang="de">Entwicklung eines interaktiven 10-seitigen Power-BI-Controlling-Dashboards zur Steuerung von Umsatz, EBIT, Materialkosten, Gross Margin und ROS über 40 OEM-Projekte (2023–2032).</span><span lang="en">Development of an interactive 10-page Power BI controlling dashboard to steer sales, EBIT, material costs, gross margin, and ROS across 40 OEM projects (2023–2032).</span></p>
+        <p class="meta"><span lang="de">Pham Tuyet Ngan Vo · Schwerpunkt: Kunden-/Regionenanalyse, Gross Margin, ROS &amp; Plan-Ist-Abweichungen</span><span lang="en">Pham Tuyet Ngan Vo · Focus: Customer/Regional Analysis, Gross Margin, ROS &amp; Plan-Actual Variances</span></p>
+        <p class="hero-jump"><a href="#downloads"><span lang="de">↓ Vollständige Projektdateien herunterladen (.pbix, .pptx, .pdf)</span><span lang="en">↓ Download full project files (.pbix, .pptx, .pdf)</span></a></p>
+      </div>
+
+      <table class="rep">
+        <caption><span lang="de">Kernergebnis: Plan-Ist-Vergleich 2023–2024 (Plan_2023)</span><span lang="en">Core Result: Plan vs. Actual 2023–2024 (Plan_2023)</span></caption>
+        <thead>
+          <tr>
+            <th><span lang="de">Kennzahl</span><span lang="en">KPI</span></th>
+            <th>Plan</th>
+            <th><span lang="de">Ist</span><span lang="en">Actual</span></th>
+            <th><span lang="de">Abw. %</span><span lang="en">Var. %</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span lang="de">Umsatz</span><span lang="en">Sales</span></td>
+            <td><span class="n" data-v="3.693" data-d="2" data-u="b" data-s="0"></span></td>
+            <td><span class="n" data-v="3.787" data-d="2" data-u="b" data-s="0"></span></td>
+            <td class="fav"><span class="n" data-v="2.55" data-d="2" data-u="p" data-s="1"></span></td>
+          </tr>
+          <tr>
+            <td><span lang="de">Materialkosten</span><span lang="en">Material Costs</span></td>
+            <td><span class="n" data-v="1.916" data-d="2" data-u="b" data-s="0"></span></td>
+            <td><span class="n" data-v="1.98" data-d="2" data-u="b" data-s="0"></span></td>
+            <td class="unf"><span class="n" data-v="3.32" data-d="2" data-u="p" data-s="1"></span></td>
+          </tr>
+          <tr>
+            <td>EBIT</td>
+            <td><span class="n" data-v="234.2" data-d="1" data-u="m" data-s="0"></span></td>
+            <td><span class="n" data-v="277.6" data-d="1" data-u="m" data-s="0"></span></td>
+            <td class="fav"><span class="n" data-v="18.53" data-d="2" data-u="p" data-s="1"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </header>
 
 <main>
-  <!-- 1. AUSGANGSLAGE & KPI OVERVIEW -->
-  <section>
+  <!-- 1. PROJECT CONTEXT & MY ROLE -->
+  <section id="role">
     <div class="wrap">
-      <h2 data-i18n="sec1_title">1. Ausgangslage &amp; Steuerungsfragen</h2>
-      <p data-i18n="sec1_p">Ein projektgetriebener europäischer Automobilzulieferer mit drei Geschäftsbereichen (Electronics, Battery, Mechanics) beliefert sieben globale OEM-Kunden in Europa, Asien und Amerika. Mehrjährige Produktlebenszyklen (2023–2032) erfordern eine konsistente Verzahnung von Vertriebspipeline, Mittelfristplanung und operativem Ergebniscontrolling. Das Dashboard beantwortet für Management und CFO vier Kernfragen: Wo entsteht das Betriebsergebnis? Wo liegen strukturelle Margen- und Konzentrationsrisiken? Wie verlässlich sind die Planversionen gegenüber Ist und Auftragseingang? Welche Maßnahmen folgen daraus?</p>
-      <dl class="facts">
-        <div><dt>24,2 Mrd. €</dt><dd data-i18n="kpi1">Auftragseingang (OI) 2023–2032</dd></div>
-        <div><dt>2,46 Mrd. €</dt><dd data-i18n="kpi2">OI-EBIT (Umsatzrendite / ROS 10,2 %)</dd></div>
-        <div><dt>13,1 Mrd. €</dt><dd data-i18n="kpi3">OI-Materialkosten (54,1 % vom Umsatz)</dd></div>
-        <div><dt>40 Projekte</dt><dd data-i18n="kpi4">7 OEM-Kunden · 3 Einheiten · 10 Vertriebs-MA</dd></div>
-        <div><dt>2,18 Mrd. €</dt><dd data-i18n="kpi5">Ist-Umsatz 2024 (EBIT 182 Mio. € · ROS 8,3 %)</dd></div>
-      </dl>
+      <h2><span lang="de">1. Projektkontext &amp; Mein Verantwortungsbereich</span><span lang="en">1. Project Context &amp; My Responsibilities</span></h2>
+      <p><span lang="de">In dieser praxisorientierten Studienarbeit im Modul <em>Business Intelligence in Controlling</em> wurde für einen projektgetriebenen europäischen Automobilzulieferer (3 Geschäftsbereiche: <strong>Electronics, Battery, Mechanics</strong>; 7 globale OEM-Kunden; 40 Serienprojekte) ein integriertes Controlling-Dashboard entwickelt. Ziel war es, mehrjährige Auftragseingänge (2023–2032), Ist-Ergebnisse (2023–2024) und rollierende 5-Jahres-Planungen (<code>Plan_2023</code>, <code>Plan_2024</code>, <code>Plan_2025</code>) für Management und CFO steuerbar zu machen.</span><span lang="en">In this applied university project for <em>Business Intelligence in Controlling</em>, an integrated controlling dashboard was built for a project-driven European automotive supplier (3 business units: <strong>Electronics, Battery, Mechanics</strong>; 7 global OEM customers; 40 series projects). The objective was to make multi-year order intake (2023–2032), actual results (2023–2024), and rolling 5-year plans (<code>Plan_2023</code>, <code>Plan_2024</code>, <code>Plan_2025</code>) actionable for management and the CFO.</span></p>
+
+      <div class="role-grid">
+        <div class="box">
+          <h3><span lang="de">Meine Aufgaben &amp; Beiträge im Team</span><span lang="en">My Responsibilities &amp; Team Contribution</span></h3>
+          <ul class="rec">
+            <li><span class="badge-own"><span lang="de">Eigenverantwortlich</span><span lang="en">Sole Lead</span></span><span lang="de"><strong>Kunden- &amp; Regionenanalyse (Customers):</strong> Vollständige Untersuchung der 7 OEM-Kunden (Toyota, Stellantis, VW, BMW, GM, Ford, BAIC) nach Umsatz, EBIT, ROS, Stückerlösen, Produktmix sowie regionaler Verteilung (Europa, Asien, Amerika).</span><span lang="en"><strong>Customer &amp; Regional Analysis (Customers):</strong> Complete evaluation of the 7 OEM customers (Toyota, Stellantis, VW, BMW, GM, Ford, BAIC) by sales, EBIT, ROS, unit revenue, product mix, and regional footprint (Europe, Asia, Americas).</span></li>
+            <li><span class="badge-own"><span lang="de">Eigenverantwortlich</span><span lang="en">Sole Lead</span></span><span lang="de"><strong>Rentabilitäts- &amp; Margensteuerung (Gross Margin &amp; ROS):</strong> Entwicklung und Analyse der Überleitung von der Bruttomarge zur Umsatzrendite (ROS) 2023–2024 je Geschäftseinheit zur Identifikation struktureller Kostentreiber.</span><span lang="en"><strong>Profitability &amp; Margin Control (Gross Margin &amp; ROS):</strong> Design and analysis of the bridge from Gross Margin to Return on Sales (ROS) 2023–2024 by business unit to isolate structural cost drivers.</span></li>
+            <li><span class="badge-co"><span lang="de">Hauptanteil / Co-Lead</span><span lang="en">Majority / Co-Lead</span></span><span lang="de"><strong>Plan-Ist-Vergleiche (Plan-Act Sales, Material, EBIT):</strong> Konzeption der Abweichungslogik (<code>Ist − Plan</code>) und Durchführung des Großteils der Abweichungsanalysen zwischen 2023 und 2024 in Abstimmung mit dem Team.</span><span lang="en"><strong>Plan vs. Actual Variances (Plan-Act Sales, Material, EBIT):</strong> Designing the variance logic (<code>Actual − Plan</code>) and executing the majority of the 2023–2024 variance analyses in coordination with the team.</span></li>
+            <li><span class="badge-team"><span lang="de">Team-Kontext</span><span lang="en">Team Context</span></span><span lang="de"><strong>Gesamtintegration &amp; Präsentation:</strong> Ergänzende Teilanalysen (Overview, Business Units, Material, Employees) wurden von Teammitgliedern beigesteuert; die Gesamtergebnisse und Handlungsempfehlungen wurden gemeinsam vor Unternehmensvertretern präsentiert.</span><span lang="en"><strong>Overall Integration &amp; Presentation:</strong> Complementary sub-analyses (Overview, Business Units, Material, Employees) were contributed by team members; final insights and strategic recommendations were presented to company representatives.</span></li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3><span lang="de">Projekt-Eckdaten (Gesamtmodell)</span><span lang="en">Project Key Figures (Full Model)</span></h3>
+          <dl class="facts" style="margin-top:.8rem">
+            <div><dt><span class="n" data-v="24.18" data-d="2" data-u="b" data-s="0"></span></dt><dd><span lang="de">Auftragseingang (OI) 2023–2032</span><span lang="en">Order Intake (OI) 2023–2032</span></dd></div>
+            <div><dt><span class="n" data-v="2.46" data-d="2" data-u="b" data-s="0"></span></dt><dd><span lang="de">OI-EBIT (ROS: </span><span lang="en">OI EBIT (ROS: </span><span class="n" data-v="10.2" data-d="1" data-u="p" data-s="0"></span>)</dd></div>
+            <div><dt><span class="n" data-v="2.18" data-d="2" data-u="b" data-s="0"></span></dt><dd><span lang="de">Ist-Umsatz 2024 (EBIT 181,6 Mio. €)</span><span lang="en">Actual Sales 2024 (EBIT €181.6 m)</span></dd></div>
+            <div><dt><span class="n" data-v="8.3" data-d="1" data-u="p" data-s="0"></span></dt><dd><span lang="de">Ist-ROS 2024 (Materialquote 52,1 %)</span><span lang="en">Actual ROS 2024 (Material ratio 52.1%)</span></dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 2. ZENTRALE CONTROLLING-ERGEBNISSE -->
-  <section>
+  <!-- 2. KEY ANALYSES & VISUALIZATION RATIONALE (FRONT-LOADED) -->
+  <section id="key-findings">
     <div class="wrap">
-      <h2 data-i18n="sec2_title">2. Kernergebnisse der Portfolio- &amp; Margenanalyse</h2>
+      <h2><span lang="de">2. Zentrale Analyseergebnisse &amp; Visualisierungsentscheidungen</span><span lang="en">2. Core Analytical Findings &amp; Chart Design Rationale</span></h2>
+      <p><span lang="de">Die folgenden drei Kernanalysen stammen aus meinem Hauptverantwortungsbereich und zeigen, wie durch gezielte Diagrammwahl betriebswirtschaftliche Zusammenhänge für das Management unmittelbar sichtbar gemacht wurden.</span><span lang="en">The following three core analyses come from my primary area of responsibility and demonstrate how deliberate chart selection made financial relationships immediately transparent for management.</span></p>
 
-      <h3 data-i18n="sub2_1">Ergebnisträger vs. strukturelles Margenproblem</h3>
-      <p data-i18n="p2_1">Electronics (55,8 % des OI-EBIT; 1,37 Mrd. €) und Battery (37,3 %; 0,92 Mrd. €) erwirtschaften gemeinsam 93,1 % des gesamten Auftragseingangs-EBIT. Mechanics erreicht im Auftragseingang durchschnittlich nur 4,2 % EBIT-Marge (0,17 Mrd. € bei 4,0 Mrd. € Umsatz), wobei sämtliche 12 Projekte zwischen 2,1 % und 5,5 % liegen. Im Ist-Geschäftsjahr 2024 rutschte Mechanics aufgrund hoher operativer Kosten außerhalb des Materials (51,7 % vom Umsatz) mit einem ROS von −3,26 % tief in die Verlustzone.</p>
-
-      <div class="bars" role="img" aria-label="OI EBIT-Marge: Electronics 11,2 Prozent, Battery 11,6 Prozent, Mechanics 4,2 Prozent">
-        <div class="bar"><span>Electronics</span><i class="el" style="width:93%"></i><b>11,2 %</b></div>
-        <div class="bar"><span>Battery</span><i class="ba" style="width:96%"></i><b>11,6 %</b></div>
-        <div class="bar"><span>Mechanics</span><i class="me" style="width:35%"></i><b>4,2 %</b></div>
-      </div>
-      <p class="meta" data-i18n="bar_meta">EBIT-Marge (ROS) im Auftragseingang 2023–2032. Umsatzanteile: Electronics 50,8 % (12,3 Mrd. €), Battery 32,6 % (7,9 Mrd. €), Mechanics 16,6 % (4,0 Mrd. €).</p>
-
-      <h3 data-i18n="sub2_2">Produktlebenszyklus, Serienauslauf &amp; Planungsgenauigkeit</h3>
-      <p data-i18n="p2_2">Der Umsatz im Auftragseingang steigt bis 2029 auf den Höchstwert von 3,52 Mrd. € und fällt anschließend durch auslaufende Serienproduktionen (Mechanics ab 2030 vollständig, Electronics −35 % im Jahr 2030) bis 2032 auf 0,44 Mrd. € ab. Zudem stammen 37 % des OI-Umsatzes aus Projekten mit erwartetem Auftragseingang erst zwischen 2025 und 2028. Im Ist-Vergleich 2023–2024 liegt der realisierte Umsatz bei 82–83 % des Auftragseingangs (kumulierte Lücke −786 Mio. €), während die Unternehmensplanung konservativ bei rund 80 % des OI angesetzt wurde.</p>
+      <!-- ANALYSIS A: GROSS MARGIN & ROS -->
+      <h3><span lang="de">A. Gross Margin vs. ROS: Warum Mechanics trotz hoher Bruttomarge Verluste schreibt</span><span lang="en">A. Gross Margin vs. ROS: Why Mechanics Posts Losses Despite High Gross Margin</span></h3>
+      <p><span lang="de"><strong>Ergebnis:</strong> Electronics steigert den ROS von 11,76 % (2023) auf 12,92 % (2024) und übertrifft <code>Plan_2024</code> (9,51 %) deutlich. Battery verbessert zwar die Bruttomarge um +2,61 Prozentpunkte (37,33 % → 39,94 %), stagniert aber beim ROS bei 3,19 %. Mechanics hingegen erzielt 2024 eine Bruttomarge von 48,48 % (nahe Electronics), rutscht aber beim ROS auf <strong>−3,26 %</strong> ab (Plan: −0,54 %). Die Differenz (<em>Bruttomarge − ROS</em>) beweist: Das Problem von Mechanics liegt nicht im Materialeinkauf, sondern in den <strong>Kosten außerhalb des Materials (51,7 % vom Umsatz)</strong> gegenüber 36,7 % bei Electronics und 36,8 % bei Battery.</span><span lang="en"><strong>Finding:</strong> Electronics increases its ROS from 11.76% (2023) to 12.92% (2024), clearly beating <code>Plan_2024</code> (9.51%). Battery improves its gross margin by +2.61 percentage points (37.33% → 39.94%), yet its ROS stagnates at 3.19%. Mechanics achieves a 48.48% gross margin in 2024 (close to Electronics), but drops to <strong>−3.26% ROS</strong> (Plan: −0.54%). The spread (<em>Gross Margin − ROS</em>) proves that Mechanics' deficit stems not from raw materials, but from <strong>non-material operating costs (51.7% of sales)</strong> vs. 36.7% in Electronics and 36.8% in Battery.</span></p>
 
       <figure>
-        <div class="key"><span style="--c:var(--el)">Electronics</span><span style="--c:var(--ba)">Battery</span><span style="--c:var(--me)">Mechanics</span></div>
-        <svg viewBox="0 0 640 250" role="img" aria-label="Umsatz im Auftragseingang je Einheit 2023 bis 2032 in Milliarden Euro, Höhepunkt 2029 bei 3,52 Milliarden Euro">
+        <div class="key">
+          <span style="--c:var(--ink)"><span lang="de">Ist (Actual)</span><span lang="en">Actual</span></span>
+          <span style="--c:var(--me)">Plan_2023</span>
+          <span style="--c:var(--el)">Plan_2024</span>
+        </div>
+        <svg viewBox="0 0 640 264" role="img" aria-label="ROS Vergleich / ROS Comparison">
           <g class="gl">
-            <line x1="44" x2="628" y1="170.0" y2="170.0"/><text x="38" y="173.0" text-anchor="end">1</text>
-            <line x1="44" x2="628" y1="118.0" y2="118.0"/><text x="38" y="121.0" text-anchor="end">2</text>
-            <line x1="44" x2="628" y1="66.0" y2="66.0"/><text x="38" y="69.0" text-anchor="end">3</text>
-            <line x1="44" x2="628" y1="14.0" y2="14.0"/><text x="38" y="17.0" text-anchor="end">4</text>
+            <line x1="50" x2="630" y1="203.0" y2="203.0"/><text x="44" y="206.0" text-anchor="end">-5</text>
+            <line x1="50" x2="630" y1="158.3" y2="158.3"/><text x="44" y="161.3" text-anchor="end">0</text>
+            <line x1="50" x2="630" y1="113.5" y2="113.5"/><text x="44" y="116.5" text-anchor="end">5</text>
+            <line x1="50" x2="630" y1="68.8" y2="68.8"/><text x="44" y="71.8" text-anchor="end">10</text>
+            <line x1="50" x2="630" y1="24.0" y2="24.0"/><text x="44" y="27.0" text-anchor="end">15</text>
           </g>
-          <polygon class="el" points="44.0,169.6 108.9,140.9 173.8,139.9 238.7,148.6 303.6,147.1 368.4,134.4 433.3,125.2 498.2,159.0 563.1,200.5 628.0,216.7 628.0,222.0 563.1,222.0 498.2,222.0 433.3,222.0 368.4,222.0 303.6,222.0 238.7,222.0 173.8,222.0 108.9,222.0 44.0,222.0"/>
-          <polygon class="ba" points="44.0,148.7 108.9,112.6 173.8,111.9 238.7,121.0 303.6,118.6 368.4,93.7 433.3,48.0 498.2,69.1 563.1,148.9 628.0,199.0 628.0,216.7 563.1,200.5 498.2,159.0 433.3,125.2 368.4,134.4 303.6,147.1 238.7,148.6 173.8,139.9 108.9,140.9 44.0,169.6"/>
-          <polygon class="me" points="44.0,120.6 108.9,85.6 173.8,87.8 238.7,84.9 303.6,67.6 368.4,60.3 433.3,39.2 498.2,68.8 563.1,148.9 628.0,199.0 628.0,199.0 563.1,148.9 498.2,69.1 433.3,48.0 368.4,93.7 303.6,118.6 238.7,121.0 173.8,111.9 108.9,112.6 44.0,148.7"/>
-          <g class="gl">
-            <text x="44.0" y="242" text-anchor="middle">2023</text>
-            <text x="108.9" y="242" text-anchor="middle">2024</text>
-            <text x="173.8" y="242" text-anchor="middle">2025</text>
-            <text x="238.7" y="242" text-anchor="middle">2026</text>
-            <text x="303.6" y="242" text-anchor="middle">2027</text>
-            <text x="368.4" y="242" text-anchor="middle">2028</text>
-            <text x="433.3" y="242" text-anchor="middle">2029</text>
-            <text x="498.2" y="242" text-anchor="middle">2030</text>
-            <text x="563.1" y="242" text-anchor="middle">2031</text>
-            <text x="628.0" y="242" text-anchor="middle">2032</text>
-          </g>
-          <circle cx="433.3" cy="39.2" r="3" class="pk"/>
-          <text class="pt" x="425.3" y="31.2" text-anchor="end">2029: 3,52 Mrd. €</text>
-          <circle cx="628.0" cy="199.0" r="3" class="pk"/>
-          <text class="pt" x="624.0" y="190.0" text-anchor="end">2032: 0,44 Mrd. €</text>
-          <text class="gl2" x="44" y="10">Mrd. €</text>
+          <text x="50" y="10" lang="de">EBIT-Marge (ROS) in % – getrennt nach Jahr &amp; Planversion</text>
+          <text x="50" y="10" lang="en">EBIT margin (ROS) in % – separated by year &amp; plan version</text>
+          <rect class="ac" x="63.5" y="53.0" width="21.2" height="105.3"/><text class="n lb" data-v="11.76" data-d="1" data-u="x" data-s="0" x="74.1" y="49.0" text-anchor="middle"></text>
+          <rect class="p1" x="86.7" y="80.8" width="21.2" height="77.4"/><text class="n lb" data-v="8.65" data-d="1" data-u="x" data-s="0" x="97.3" y="65.8" text-anchor="middle"></text>
+          <text x="98.3" y="234" text-anchor="middle">Electronics</text><text x="98.3" y="247" text-anchor="middle">2023</text>
+          <rect class="ac" x="160.2" y="42.6" width="21.2" height="115.7"/><text class="n lb" data-v="12.92" data-d="1" data-u="x" data-s="0" x="170.8" y="38.6" text-anchor="middle"></text>
+          <rect class="p1" x="183.4" y="71.5" width="21.2" height="86.7"/><text class="n lb" data-v="9.69" data-d="1" data-u="x" data-s="0" x="194.0" y="56.5" text-anchor="middle"></text>
+          <rect class="p2" x="206.6" y="73.1" width="21.2" height="85.1"/><text class="n lb" data-v="9.51" data-d="1" data-u="x" data-s="0" x="217.2" y="69.1" text-anchor="middle"></text>
+          <text x="195.0" y="234" text-anchor="middle">Electronics</text><text x="195.0" y="247" text-anchor="middle">2024</text>
+          <rect class="ac" x="256.9" y="128.5" width="21.2" height="29.8"/><text class="n lb" data-v="3.33" data-d="1" data-u="x" data-s="0" x="267.5" y="124.5" text-anchor="middle"></text>
+          <rect class="p1" x="280.1" y="126.6" width="21.2" height="31.7"/><text class="n lb" data-v="3.54" data-d="1" data-u="x" data-s="0" x="290.7" y="111.6" text-anchor="middle"></text>
+          <text x="291.7" y="234" text-anchor="middle">Battery</text><text x="291.7" y="247" text-anchor="middle">2023</text>
+          <rect class="ac" x="353.5" y="129.7" width="21.2" height="28.6"/><text class="n lb" data-v="3.19" data-d="1" data-u="x" data-s="0" x="364.1" y="125.7" text-anchor="middle"></text>
+          <rect class="p1" x="376.7" y="127.3" width="21.2" height="31.0"/><text class="n lb" data-v="3.46" data-d="1" data-u="x" data-s="0" x="387.3" y="112.3" text-anchor="middle"></text>
+          <rect class="p2" x="399.9" y="127.9" width="21.2" height="30.3"/><text class="n lb" data-v="3.39" data-d="1" data-u="x" data-s="0" x="410.5" y="123.9" text-anchor="middle"></text>
+          <text x="388.3" y="234" text-anchor="middle">Battery</text><text x="388.3" y="247" text-anchor="middle">2024</text>
+          <rect class="ac" x="450.2" y="158.3" width="21.2" height="42.8"/><text class="n lb" data-v="-4.78" data-d="1" data-u="x" data-s="0" x="460.8" y="213.1" text-anchor="middle"></text>
+          <rect class="p1" x="473.4" y="158.3" width="21.2" height="7.2"/><text class="n lb" data-v="-0.8" data-d="1" data-u="x" data-s="0" x="484.0" y="188.4" text-anchor="middle"></text>
+          <text x="485.0" y="234" text-anchor="middle">Mechanics</text><text x="485.0" y="247" text-anchor="middle">2023</text>
+          <rect class="ac" x="546.9" y="158.3" width="21.2" height="29.2"/><text class="n lb" data-v="-3.26" data-d="1" data-u="x" data-s="0" x="557.5" y="199.5" text-anchor="middle"></text>
+          <rect class="p1" x="570.1" y="158.3" width="21.2" height="4.8"/><text class="n lb" data-v="-0.54" data-d="1" data-u="x" data-s="0" x="580.7" y="186.1" text-anchor="middle"></text>
+          <rect class="p2" x="593.3" y="158.3" width="21.2" height="4.8"/><text class="n lb" data-v="-0.54" data-d="1" data-u="x" data-s="0" x="603.9" y="175.1" text-anchor="middle"></text>
+          <text x="581.7" y="234" text-anchor="middle">Mechanics</text><text x="581.7" y="247" text-anchor="middle">2024</text>
+          <line class="zl" x1="50" x2="630" y1="158.3" y2="158.3"/>
         </svg>
-        <figcaption data-i18n="fig_cap">Umsatz im Auftragseingang (OI) je Geschäftseinheit 2023–2032 in Mrd. €.</figcaption>
+        <figcaption><span lang="de">EBIT-Marge (ROS) je Einheit und Jahr: Ist gegenüber Plan_2023 und Plan_2024.</span><span lang="en">EBIT margin (ROS) by unit and year: Actual vs. Plan_2023 and Plan_2024.</span></figcaption>
       </figure>
 
-      <h3 data-i18n="sub2_3">Kunden-, Regional- und Vertriebsstruktur</h3>
-      <p data-i18n="p2_3">Regional ist Asien mit 40,55 % Umsatzanteil, 45 % EBIT-Anteil und 11,4 % ROS der ertragsstärkste Markt (vor Amerika mit 31,22 % und Europa mit 28,23 % Umsatzanteil). Auf Kundenebene führen Toyota (4,58 Mrd. € Umsatz; 488 Mio. € EBIT), Stellantis (4,33 Mrd. €; 467 Mio. €) und VW (4,19 Mrd. €; 397 Mio. €); zusammen verursachen sie 54,05 % der gesamten Materialkosten. Im Vertrieb erzielen die Top-3-Mitarbeitenden (Bowers, Mccray, Wong) 52,4 % des Umsatzes, wobei die Betriebszugehörigkeit stark mit dem Umsatz korreliert (r = 0,96), die Anzahl der Schulungsstunden jedoch nicht (r = −0,07).</p>
-    </div>
-  </section>
+      <div class="rationale">
+        <span lang="de"><strong>Warum dieses gruppierte Säulendiagramm mit Nulllinie (statt gestapelter Balken oder Liniendiagramm)?</strong><br>
+        1. <em>Sichtbarkeit negativer Margen:</em> Durch die klare Nulllinie (0 %) stechen die Verlustjahre von Mechanics (−4,78 % und −3,26 %) sofort nach unten hervor – ein gestapeltes Diagramm würde negative Werte verzerren.<br>
+        2. <em>Saubere Versionstrennung:</em> Im Power-BI-Dashboard wird für 2024 ohne Versionsfilter der Mittelwert beider Planstände angezeigt (z. B. Electronics ROS 9,60 %). Durch die getrennten Säulen für <code>Plan_2023</code> (9,69 %) und <code>Plan_2024</code> (9,51 %) erkennt der Controller sofort, ob eine Abweichung aus operativer Leistung oder aus einer Plananpassung resultiert.</span>
+        <span lang="en"><strong>Why this clustered column chart with a zero baseline (instead of stacked bars or a line chart)?</strong><br>
+        1. <em>Visibility of negative margins:</em> The explicit 0% baseline immediately highlights Mechanics' loss-making years (−4.78% and −3.26%) below the axis—stacked visuals distort negative values.<br>
+        2. <em>Clean version separation:</em> In Power BI, viewing 2024 without a version slicer averages both plans (e.g., Electronics ROS 9.60%). Separating columns for <code>Plan_2023</code> (9.69%) and <code>Plan_2024</code> (9.51%) allows controllers to distinguish operational outperformance from budget revisions.</span>
+      </div>
 
-  <!-- 3. PLAN-IST-ABWEICHUNGSANALYSE & MARGEN -->
-  <section>
-    <div class="wrap">
-      <h2 data-i18n="sec3_title">3. Plan-Ist-Abweichungsanalyse &amp; Rentabilität (2023–2024)</h2>
-      <p data-i18n="sec3_intro">Die Abweichungslogik folgt dem Controlling-Standard <strong>Abweichung = Ist − Plan</strong> auf strikt periodengleicher Basis (Plan_2023 für 2023–2024; Plan_2024 für 2024). Bei Umsatz und EBIT signalisieren positive Werte eine Planübererfüllung (grün), bei Materialkosten hingegen ungeplante Mehrkosten (rot).</p>
+      <details class="dd">
+        <summary><span lang="de">Datentabelle: Bruttomarge vs. ROS (2023–2024) im Detail</span><span lang="en">Data Table: Gross Margin vs. ROS (2023–2024) in Detail</span></summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th><span lang="de">Einheit</span><span lang="en">Unit</span></th>
+                <th><span lang="de">Bruttomarge Ist 2023</span><span lang="en">Gross Margin Act 2023</span></th>
+                <th><span lang="de">Bruttomarge Ist 2024</span><span lang="en">Gross Margin Act 2024</span></th>
+                <th><span lang="de">Bruttomarge Plan_2024</span><span lang="en">Gross Margin Plan_2024</span></th>
+                <th>ROS Ist 2023</th>
+                <th>ROS Ist 2024</th>
+                <th>ROS Plan_2024</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Electronics</td><td><span class="n" data-v="49.11" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="49.63" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="49.63" data-d="2" data-u="p" data-s="0"></span></td><td class="fav"><span class="n" data-v="11.76" data-d="2" data-u="p" data-s="0"></span></td><td class="fav"><span class="n" data-v="12.92" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="9.51" data-d="2" data-u="p" data-s="0"></span></td></tr>
+              <tr><td>Battery</td><td><span class="n" data-v="37.33" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="39.94" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="39.94" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="3.33" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="3.19" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="3.39" data-d="2" data-u="p" data-s="0"></span></td></tr>
+              <tr><td>Mechanics</td><td><span class="n" data-v="49.59" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="48.48" data-d="2" data-u="p" data-s="0"></span></td><td><span class="n" data-v="50.36" data-d="2" data-u="p" data-s="0"></span></td><td class="unf"><span class="n" data-v="-4.78" data-d="2" data-u="p" data-s="0"></span></td><td class="unf"><span class="n" data-v="-3.26" data-d="2" data-u="p" data-s="0"></span></td><td class="unf"><span class="n" data-v="-0.54" data-d="2" data-u="p" data-s="0"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- ANALYSIS B: CUSTOMERS & REGIONS -->
+      <h3><span lang="de">B. Kunden- &amp; Regionenanalyse: Volumenstärke vs. Margenqualität (OI 2023–2032)</span><span lang="en">B. Customer &amp; Regional Analysis: Volume Scale vs. Margin Quality (OI 2023–2032)</span></h3>
+      <p><span lang="de"><strong>Ergebnis:</strong> Toyota (4,58 Mrd. € Umsatz; 488 Mio. € EBIT), Stellantis (4,33 Mrd. €) und VW (4,19 Mrd. €) vereinen <strong>54,2 % des Gesamtumsatzes</strong>. Bei der Umsatzrendite (ROS) führt jedoch Ford (10,81 %), während BMW (8,97 %) und VW (9,47 %) unter dem Unternehmensschnitt (10,2 %) liegen. Zudem erklärt der Produktmix die enormen Unterschiede im Stückerlös: BAIC erzielt 556,52 €/Stück (79,0 % Battery-Anteil), Toyota 115,07 €/Stück (78,8 % Electronics). Regional ist Asien der ertragsstärkste Markt (40,55 % Umsatz, 45,4 % EBIT, 11,4 % ROS).</span><span lang="en"><strong>Finding:</strong> Toyota (€4.58 bn sales; €488 m EBIT), Stellantis (€4.33 bn), and VW (€4.19 bn) account for <strong>54.2% of total sales</strong>. However, Ford leads in Return on Sales (10.81%), whereas BMW (8.97%) and VW (9.47%) fall below the company benchmark (10.2%). Product mix also explains unit revenue disparities: BAIC achieves €556.52/unit (79.0% Battery share) vs. Toyota at €115.07/unit (78.8% Electronics). Regionally, Asia is the strongest market (40.55% sales, 45.4% EBIT, 11.4% ROS).</span></p>
+
+      <figure>
+        <div class="key"><span style="--c:var(--ink)"><span lang="de">gestrichelte Linie: Gesamt-ROS-Benchmark 10,2 %</span><span lang="en">dashed line: overall ROS benchmark 10.2%</span></span></div>
+        <svg viewBox="0 0 640 264" role="img" aria-label="ROS Kunden / Customer ROS">
+          <g class="gl">
+            <line x1="50" x2="630" y1="212.0" y2="212.0"/><text x="44" y="215.0" text-anchor="end">0</text>
+            <line x1="50" x2="630" y1="180.7" y2="180.7"/><text x="44" y="183.7" text-anchor="end">2</text>
+            <line x1="50" x2="630" y1="149.3" y2="149.3"/><text x="44" y="152.3" text-anchor="end">4</text>
+            <line x1="50" x2="630" y1="118.0" y2="118.0"/><text x="44" y="121.0" text-anchor="end">6</text>
+            <line x1="50" x2="630" y1="86.7" y2="86.7"/><text x="44" y="89.7" text-anchor="end">8</text>
+            <line x1="50" x2="630" y1="55.3" y2="55.3"/><text x="44" y="58.3" text-anchor="end">10</text>
+            <line x1="50" x2="630" y1="24.0" y2="24.0"/><text x="44" y="27.0" text-anchor="end">12</text>
+          </g>
+          <text x="50" y="10" lang="de">ROS in % (sortiert nach Umsatzvolumen; darunter: OI-Umsatz)</text>
+          <text x="50" y="10" lang="en">ROS in % (sorted by sales volume; below: OI sales)</text>
+          <rect class="oi" x="61.6" y="44.8" width="57.7" height="167.2"/><text class="n lb" data-v="10.67" data-d="2" data-u="x" data-s="0" x="90.4" y="40.8" text-anchor="middle"></text><text x="91.4" y="234" text-anchor="middle">Toyota</text><text x="91.4" y="247" text-anchor="middle"><tspan lang="de">4,58 Mrd. €</tspan><tspan lang="en">€4.58 bn</tspan></text>
+          <rect class="oi" x="144.5" y="43.3" width="57.7" height="168.7"/><text class="n lb" data-v="10.77" data-d="2" data-u="x" data-s="0" x="173.3" y="39.3" text-anchor="middle"></text><text x="174.3" y="234" text-anchor="middle">Stellantis</text><text x="174.3" y="247" text-anchor="middle"><tspan lang="de">4,33 Mrd. €</tspan><tspan lang="en">€4.33 bn</tspan></text>
+          <rect class="oi" x="227.3" y="63.6" width="57.7" height="148.4"/><text class="n lb" data-v="9.47" data-d="2" data-u="x" data-s="0" x="256.1" y="59.6" text-anchor="middle"></text><text x="257.1" y="234" text-anchor="middle">VW</text><text x="257.1" y="247" text-anchor="middle"><tspan lang="de">4,19 Mrd. €</tspan><tspan lang="en">€4.19 bn</tspan></text>
+          <rect class="oi" x="310.2" y="71.5" width="57.7" height="140.5"/><text class="n lb" data-v="8.97" data-d="2" data-u="x" data-s="0" x="339.0" y="67.5" text-anchor="middle"></text><text x="340.0" y="234" text-anchor="middle">BMW</text><text x="340.0" y="247" text-anchor="middle"><tspan lang="de">3,70 Mrd. €</tspan><tspan lang="en">€3.70 bn</tspan></text>
+          <rect class="oi" x="393.0" y="43.6" width="57.7" height="168.4"/><text class="n lb" data-v="10.75" data-d="2" data-u="x" data-s="0" x="421.9" y="39.6" text-anchor="middle"></text><text x="422.9" y="234" text-anchor="middle">GM</text><text x="422.9" y="247" text-anchor="middle"><tspan lang="de">3,28 Mrd. €</tspan><tspan lang="en">€3.28 bn</tspan></text>
+          <rect class="oi" x="475.9" y="42.6" width="57.7" height="169.4"/><text class="n lb" data-v="10.81" data-d="2" data-u="x" data-s="0" x="504.7" y="38.6" text-anchor="middle"></text><text x="505.7" y="234" text-anchor="middle">Ford</text><text x="505.7" y="247" text-anchor="middle"><tspan lang="de">2,08 Mrd. €</tspan><tspan lang="en">€2.08 bn</tspan></text>
+          <rect class="oi" x="558.7" y="56.9" width="57.7" height="155.1"/><text class="n lb" data-v="9.9" data-d="2" data-u="x" data-s="0" x="587.6" y="52.9" text-anchor="middle"></text><text x="588.6" y="234" text-anchor="middle">BAIC</text><text x="588.6" y="247" text-anchor="middle"><tspan lang="de">2,01 Mrd. €</tspan><tspan lang="en">€2.01 bn</tspan></text>
+          <line class="ln" x1="50" x2="630" y1="52.2" y2="52.2"/>
+          <line class="zl" x1="50" x2="630" y1="212.0" y2="212.0"/>
+        </svg>
+        <figcaption><span lang="de">EBIT-Marge (ROS) der 7 OEM-Kunden im Auftragseingang 2023–2032, absteigend sortiert nach Umsatz.</span><span lang="en">EBIT margin (ROS) of the 7 OEM customers in order intake 2023–2032, sorted descending by sales.</span></figcaption>
+      </figure>
+
+      <div class="rationale">
+        <span lang="de"><strong>Warum Sortierung nach Umsatz kombiniert mit einer ROS-Benchmark-Linie (statt eines Kreisdiagramms)?</strong><br>
+        Ein Kreisdiagramm zeigt nur Umsatzanteile, verschleiert aber die Profitabilität. Indem die Kunden von links nach rechts nach <strong>Umsatzgröße</strong> sortiert und über die <strong>10,2-%-Benchmark-Linie</strong> gelegt werden, erkennt das Management sofort die Margen-Erosion bei großen europäischen Kunden (VW 9,47 %, BMW 8,97 % – bedingt durch deren hohen Mechanics-Anteil von 26,5 % bzw. 19,7 %) im Vergleich zu margenstarken Volumenkunden wie Toyota und Stellantis.</span>
+        <span lang="en"><strong>Why sort by sales volume combined with an ROS benchmark line (instead of a pie chart)?</strong><br>
+        A pie chart only displays revenue share while hiding profitability. Sorting customers left-to-right by <strong>sales volume</strong> against the <strong>10.2% ROS benchmark line</strong> immediately reveals margin dilution among major European OEMs (VW 9.47%, BMW 8.97%—driven by their 26.5% and 19.7% Mechanics share) compared to high-margin anchor accounts like Toyota and Stellantis.</span>
+      </div>
+
+      <details class="dd">
+        <summary><span lang="de">Kunden-Detailtabelle &amp; Regionale Schwerpunkte (Alle 7 OEMs)</span><span lang="en">Customer Detail Table &amp; Regional Focus (All 7 OEMs)</span></summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th><span lang="de">Kunde</span><span lang="en">Customer</span></th>
+                <th><span lang="de">OI-Umsatz</span><span lang="en">OI Sales</span></th>
+                <th>OI-EBIT</th>
+                <th>ROS</th>
+                <th><span lang="de">Projekte</span><span lang="en">Projects</span></th>
+                <th><span lang="de">Umsatz / Stück</span><span lang="en">Sales / Unit</span></th>
+                <th><span lang="de">Produktmix</span><span lang="en">Product Mix</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Toyota</td><td><span class="n" data-v="4.58" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="488" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="10.67" data-d="2" data-u="p" data-s="0"></span></td><td>5</td><td><span class="n" data-v="115.07" data-d="2" data-u="e" data-s="0"></span></td><td>78,8 % Electronics</td></tr>
+              <tr><td>2</td><td>Stellantis</td><td><span class="n" data-v="4.33" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="467" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="10.77" data-d="2" data-u="p" data-s="0"></span></td><td>6</td><td><span class="n" data-v="127.86" data-d="2" data-u="e" data-s="0"></span></td><td>48,7 % Electronics · 44,7 % Battery</td></tr>
+              <tr><td>3</td><td>VW</td><td><span class="n" data-v="4.19" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="397" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="9.47" data-d="2" data-u="p" data-s="0"></span></td><td>6</td><td><span class="n" data-v="106.58" data-d="2" data-u="e" data-s="0"></span></td><td>60,7 % Electronics · 26,5 % Mechanics</td></tr>
+              <tr><td>4</td><td>BMW</td><td><span class="n" data-v="3.7" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="332" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="8.97" data-d="2" data-u="p" data-s="0"></span></td><td>6</td><td><span class="n" data-v="134.39" data-d="2" data-u="e" data-s="0"></span></td><td>45,7 % Electronics · 34,6 % Battery</td></tr>
+              <tr><td>5</td><td>GM</td><td><span class="n" data-v="3.28" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="353" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="10.75" data-d="2" data-u="p" data-s="0"></span></td><td>6</td><td><span class="n" data-v="195.8" data-d="2" data-u="e" data-s="0"></span></td><td>46,3 % Battery · 30,9 % Electronics</td></tr>
+              <tr><td>6</td><td>Ford</td><td><span class="n" data-v="2.08" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="225" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="10.81" data-d="2" data-u="p" data-s="0"></span></td><td>6</td><td><span class="n" data-v="94.07" data-d="2" data-u="e" data-s="0"></span></td><td>56,1 % Electronics · 33,0 % Battery</td></tr>
+              <tr><td>7</td><td>BAIC</td><td><span class="n" data-v="2.01" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="199" data-d="0" data-u="m" data-s="0"></span></td><td><span class="n" data-v="9.9" data-d="2" data-u="p" data-s="0"></span></td><td>5</td><td><span class="n" data-v="556.52" data-d="2" data-u="e" data-s="0"></span></td><td>79,0 % Battery</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- ANALYSIS C: PLAN VS ACTUAL VARIANCE -->
+      <h3><span lang="de">C. Soll-Ist-Abweichungsanalyse (2023–2024): Mengen- vs. Kosteneffekte</span><span lang="en">C. Plan vs. Actual Variance Analysis (2023–2024): Volume vs. Cost Effects</span></h3>
+      <p><span lang="de"><strong>Ergebnis:</strong> Kumuliert über 2023–2024 übertrifft das Ist <code>Plan_2023</code> beim Umsatz um +2,55 % (+94,3 Mio. €) und beim EBIT um +18,53 % (+43,4 Mio. €), jedoch bei Materialmehrkosten von +3,32 % (+63,6 Mio. €). Der Blick auf die Geschäftsbereiche zeigt ein differenziertes Bild: Electronics verfehlt den Umsatzplan leicht (−1,35 %), übertrifft den EBIT-Plan aber massiv (+71,7 Mio. € / +32,39 %) dank sinkender Materialkosten (−1,96 %). Bei Battery (+12,20 % Umsatz, +12,18 % Material) und Mechanics (+8,04 % Umsatz, +12,66 % Material, −29,2 Mio. € EBIT-Abweichung) fressen Kostenüberschreitungen das Wachstum auf.</span><span lang="en"><strong>Finding:</strong> Cumulatively across 2023–2024, actuals beat <code>Plan_2023</code> by +2.55% (+€94.3 m) in sales and +18.53% (+€43.4 m) in EBIT, accompanied by +3.32% (+€63.6 m) in material cost overruns. Disaggregating by business unit reveals contrasting dynamics: Electronics slightly misses sales plan (−1.35%) yet strongly beats EBIT plan (+€71.7 m / +32.39%) due to lower material costs (−1.96%). In Battery (+12.20% sales, +12.18% material) and Mechanics (+8.04% sales, +12.66% material, −€29.2 m EBIT variance), cost overruns erode top-line gains.</span></p>
+
+      <figure>
+        <div class="key"><span style="--c:var(--me)">Plan_2023</span><span style="--c:var(--el)">Plan_2024</span></div>
+        <svg viewBox="0 0 640 264" role="img" aria-label="EBIT-Abweichung / EBIT variance">
+          <g class="gl">
+            <line x1="50" x2="630" y1="200.9" y2="200.9"/><text x="44" y="203.9" text-anchor="end">-20</text>
+            <line x1="50" x2="630" y1="156.7" y2="156.7"/><text x="44" y="159.7" text-anchor="end">0</text>
+            <line x1="50" x2="630" y1="112.5" y2="112.5"/><text x="44" y="115.5" text-anchor="end">20</text>
+            <line x1="50" x2="630" y1="68.2" y2="68.2"/><text x="44" y="71.2" text-anchor="end">40</text>
+            <line x1="50" x2="630" y1="24.0" y2="24.0"/><text x="44" y="27.0" text-anchor="end">60</text>
+          </g>
+          <text x="50" y="10" lang="de">EBIT-Abweichung (Ist − Plan) in Mio. €</text>
+          <text x="50" y="10" lang="en">EBIT variance (Actual − Plan) in € m</text>
+          <rect class="p1" x="63.5" y="93.3" width="32.8" height="63.5"/><text class="n lb" data-v="28.69" data-d="1" data-u="x" data-s="0" x="79.9" y="89.3" text-anchor="middle"></text>
+          <text x="98.3" y="234" text-anchor="middle">Electronics</text><text x="98.3" y="247" text-anchor="middle">2023</text>
+          <rect class="p1" x="160.2" y="61.5" width="32.8" height="95.2"/><text class="n lb" data-v="43.05" data-d="1" data-u="x" data-s="0" x="176.6" y="57.5" text-anchor="middle"></text>
+          <rect class="p2" x="195.0" y="54.9" width="32.8" height="101.8"/><text class="n lb" data-v="46.02" data-d="1" data-u="x" data-s="0" x="211.4" y="50.9" text-anchor="middle"></text>
+          <text x="195.0" y="234" text-anchor="middle">Electronics</text><text x="195.0" y="247" text-anchor="middle">2024</text>
+          <rect class="p1" x="256.9" y="155.9" width="32.8" height="0.8"/><text class="n lb" data-v="0.36" data-d="1" data-u="x" data-s="0" x="273.3" y="151.9" text-anchor="middle"></text>
+          <text x="291.7" y="234" text-anchor="middle">Battery</text><text x="291.7" y="247" text-anchor="middle">2023</text>
+          <rect class="p1" x="353.5" y="155.7" width="32.8" height="1.0"/><text class="n lb" data-v="0.45" data-d="1" data-u="x" data-s="0" x="369.9" y="151.7" text-anchor="middle"></text>
+          <rect class="p2" x="388.3" y="156.2" width="32.8" height="0.6"/><text class="n lb" data-v="0.25" data-d="1" data-u="x" data-s="0" x="404.7" y="152.2" text-anchor="middle"></text>
+          <text x="388.3" y="234" text-anchor="middle">Battery</text><text x="388.3" y="247" text-anchor="middle">2024</text>
+          <rect class="p1" x="450.2" y="156.7" width="32.8" height="38.9"/><text class="n lb" data-v="-17.61" data-d="1" data-u="x" data-s="0" x="466.6" y="207.7" text-anchor="middle"></text>
+          <text x="485.0" y="234" text-anchor="middle">Mechanics</text><text x="485.0" y="247" text-anchor="middle">2023</text>
+          <rect class="p1" x="546.9" y="156.7" width="32.8" height="25.5"/><text class="n lb" data-v="-11.54" data-d="1" data-u="x" data-s="0" x="563.3" y="194.2" text-anchor="middle"></text>
+          <rect class="p2" x="581.7" y="156.7" width="32.8" height="25.5"/><text class="n lb" data-v="-11.51" data-d="1" data-u="x" data-s="0" x="598.1" y="194.2" text-anchor="middle"></text>
+          <text x="581.7" y="234" text-anchor="middle">Mechanics</text><text x="581.7" y="247" text-anchor="middle">2024</text>
+          <line class="zl" x1="50" x2="630" y1="156.7" y2="156.7"/>
+        </svg>
+        <figcaption><span lang="de">EBIT-Abweichung Ist − Plan in Mio. € nach Einheit, Jahr und Planversion.</span><span lang="en">EBIT variance Actual − Plan in € m by unit, year, and plan version.</span></figcaption>
+      </figure>
+
+      <div class="rationale">
+        <span lang="de"><strong>Warum Delta-Balken in Mio. € (statt prozentualer Abweichungen bei allen Einheiten)?</strong><br>
+        Bei sehr kleinen oder negativen Plan-Basiswerten (z. B. Mechanics Plan-EBIT 2023 von −3,3 Mio. € gegenüber Ist −20,9 Mio. €) sind prozentuale Abweichungen im Controlling irreführend bzw. mathematisch nicht sinnvoll interpretierbar (weshalb im Power-BI-Dashboard <code>Delta EBIT (%)</code> für Mechanics bewusst leer gelassen wurde). Die Darstellung in <strong>absoluten Mio. €</strong> zeigt unmittelbar die reale Ergebniswirkung auf das Konzern-EBIT (+46,0 Mio. € bei Electronics vs. −11,5 Mio. € bei Mechanics in 2024).</span>
+        <span lang="en"><strong>Why plot absolute € million variances (instead of percentage variances across all units)?</strong><br>
+        When baseline plan values are near zero or negative (e.g., Mechanics 2023 planned EBIT of −€3.3 m vs. actual −€20.9 m), percentage variances become distorted and non-interpretable in controlling (which is why <code>Delta EBIT (%)</code> for Mechanics is intentionally left blank in our Power BI tables). Plotting <strong>absolute € millions</strong> directly quantifies the true bottom-line impact on group EBIT (+€46.0 m in Electronics vs. −€11.5 m in Mechanics in 2024).</span>
+      </div>
 
       <div class="two scroll">
         <table>
-          <caption data-i18n="cap_p23">Gesamtvergleich: Plan_2023 (2023–2024)</caption>
-          <thead>
-            <tr>
-              <th data-i18n="th_kpi2">Kennzahl</th>
-              <th data-i18n="th_plan2">Plan</th>
-              <th data-i18n="th_act2">Ist</th>
-              <th data-i18n="th_diff">Abw. abs.</th>
-              <th>Abw. %</th>
-            </tr>
-          </thead>
+          <caption><span lang="de">Plan_2023 (Vergleichszeitraum 2023–2024)</span><span lang="en">Plan_2023 (Comparison Period 2023–2024)</span></caption>
+          <thead><tr><th><span lang="de">Position</span><span lang="en">Item</span></th><th>Plan</th><th><span lang="de">Ist</span><span lang="en">Actual</span></th><th><span lang="de">Abw. abs.</span><span lang="en">Var. abs.</span></th><th><span lang="de">Abw. %</span><span lang="en">Var. %</span></th></tr></thead>
           <tbody>
-            <tr>
-              <td data-i18n="r_sales">Umsatz</td>
-              <td>3,69 Mrd. €</td>
-              <td>3,79 Mrd. €</td>
-              <td class="fav">+94,3 Mio. €</td>
-              <td class="fav">+2,55 %</td>
-            </tr>
-            <tr>
-              <td data-i18n="r_mat">Material</td>
-              <td>1,92 Mrd. €</td>
-              <td>1,98 Mrd. €</td>
-              <td class="unf">+63,6 Mio. €</td>
-              <td class="unf">+3,32 %</td>
-            </tr>
-            <tr class="total">
-              <td>EBIT</td>
-              <td>234 Mio. €</td>
-              <td>278 Mio. €</td>
-              <td class="fav">+43,4 Mio. €</td>
-              <td class="fav">+18,53 %</td>
-            </tr>
+            <tr><td><span lang="de">Umsatz</span><span lang="en">Sales</span></td><td><span class="n" data-v="3.693" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="3.787" data-d="2" data-u="b" data-s="0"></span></td><td class="fav"><span class="n" data-v="94.3" data-d="1" data-u="m" data-s="1"></span></td><td class="fav"><span class="n" data-v="2.55" data-d="2" data-u="p" data-s="1"></span></td></tr>
+            <tr><td><span lang="de">Material</span><span lang="en">Material</span></td><td><span class="n" data-v="1.916" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="1.98" data-d="2" data-u="b" data-s="0"></span></td><td class="unf"><span class="n" data-v="63.6" data-d="1" data-u="m" data-s="1"></span></td><td class="unf"><span class="n" data-v="3.32" data-d="2" data-u="p" data-s="1"></span></td></tr>
+            <tr><td>EBIT</td><td><span class="n" data-v="234.2" data-d="1" data-u="m" data-s="0"></span></td><td><span class="n" data-v="277.6" data-d="1" data-u="m" data-s="0"></span></td><td class="fav"><span class="n" data-v="43.4" data-d="1" data-u="m" data-s="1"></span></td><td class="fav"><span class="n" data-v="18.53" data-d="2" data-u="p" data-s="1"></span></td></tr>
           </tbody>
         </table>
 
         <table>
-          <caption data-i18n="cap_p24">Gesamtvergleich: Plan_2024 (nur 2024)</caption>
-          <thead>
-            <tr>
-              <th data-i18n="th_kpi3">Kennzahl</th>
-              <th data-i18n="th_plan3">Plan</th>
-              <th data-i18n="th_act3">Ist</th>
-              <th data-i18n="th_diff2">Abw. abs.</th>
-              <th>Abw. %</th>
-            </tr>
-          </thead>
+          <caption><span lang="de">Plan_2024 (Vergleichsjahr 2024)</span><span lang="en">Plan_2024 (Comparison Year 2024)</span></caption>
+          <thead><tr><th><span lang="de">Position</span><span lang="en">Item</span></th><th>Plan</th><th><span lang="de">Ist</span><span lang="en">Actual</span></th><th><span lang="de">Abw. abs.</span><span lang="en">Var. abs.</span></th><th><span lang="de">Abw. %</span><span lang="en">Var. %</span></th></tr></thead>
           <tbody>
-            <tr>
-              <td data-i18n="r_sales2">Umsatz</td>
-              <td>2,15 Mrd. €</td>
-              <td>2,18 Mrd. €</td>
-              <td class="fav">+34,0 Mio. €</td>
-              <td class="fav">+1,58 %</td>
-            </tr>
-            <tr>
-              <td data-i18n="r_mat2">Material</td>
-              <td>1,11 Mrd. €</td>
-              <td>1,14 Mrd. €</td>
-              <td class="unf">+27,3 Mio. €</td>
-              <td class="unf">+2,46 %</td>
-            </tr>
-            <tr class="total">
-              <td>EBIT</td>
-              <td>147 Mio. €</td>
-              <td>182 Mio. €</td>
-              <td class="fav">+34,8 Mio. €</td>
-              <td class="fav">+23,67 %</td>
-            </tr>
+            <tr><td><span lang="de">Umsatz</span><span lang="en">Sales</span></td><td><span class="n" data-v="2.148" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="2.182" data-d="2" data-u="b" data-s="0"></span></td><td class="fav"><span class="n" data-v="34.0" data-d="1" data-u="m" data-s="1"></span></td><td class="fav"><span class="n" data-v="1.58" data-d="2" data-u="p" data-s="1"></span></td></tr>
+            <tr><td><span lang="de">Material</span><span lang="en">Material</span></td><td><span class="n" data-v="1.109" data-d="2" data-u="b" data-s="0"></span></td><td><span class="n" data-v="1.137" data-d="2" data-u="b" data-s="0"></span></td><td class="unf"><span class="n" data-v="27.3" data-d="1" data-u="m" data-s="1"></span></td><td class="unf"><span class="n" data-v="2.46" data-d="2" data-u="p" data-s="1"></span></td></tr>
+            <tr><td>EBIT</td><td><span class="n" data-v="146.9" data-d="1" data-u="m" data-s="0"></span></td><td><span class="n" data-v="181.6" data-d="1" data-u="m" data-s="0"></span></td><td class="fav"><span class="n" data-v="34.8" data-d="1" data-u="m" data-s="1"></span></td><td class="fav"><span class="n" data-v="23.67" data-d="2" data-u="p" data-s="1"></span></td></tr>
           </tbody>
         </table>
       </div>
-
-      <h3 data-i18n="sub3_1">Aufgliederung nach Geschäftsbereichen (Plan-Ist &amp; Margen)</h3>
-      <div class="scroll">
-        <table class="data-table">
-          <caption data-i18n="cap_bu">Abweichungen (vs. Plan_2023 / Plan_2024) sowie Bruttomarge und Umsatzrendite (ROS)</caption>
-          <thead>
-            <tr>
-              <th data-i18n="th_bu">Einheit</th>
-              <th data-i18n="th_s_var">Umsatz Abw. (P23 / P24)</th>
-              <th data-i18n="th_m_var">Material Abw. (P23 / P24)</th>
-              <th data-i18n="th_e_var">EBIT Abw. (P23 / P24)</th>
-              <th data-i18n="th_gm">Bruttomarge Ist 24 (vs. P24)</th>
-              <th data-i18n="th_ros">ROS Ist 24 (vs. P24)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Electronics</strong></td>
-              <td class="unf">−1,35 % / −1,96 %</td>
-              <td class="fav">−1,96 % / −1,96 %</td>
-              <td class="fav">+71,7 / +46,0 Mio. €</td>
-              <td>49,63 % (49,63 %)</td>
-              <td class="fav">12,92 % (9,51 %)</td>
-            </tr>
-            <tr>
-              <td><strong>Battery</strong></td>
-              <td class="fav">+12,20 % / +8,70 %</td>
-              <td class="unf">+12,18 % / +8,70 %</td>
-              <td class="fav">+0,8 / +0,2 Mio. €</td>
-              <td>39,94 % (39,94 %)</td>
-              <td class="unf">3,19 % (3,39 %)</td>
-            </tr>
-            <tr>
-              <td><strong>Mechanics</strong></td>
-              <td class="fav">+8,04 % / +9,29 %</td>
-              <td class="unf">+12,66 % / +13,41 %</td>
-              <td class="unf">−29,2 / −11,5 Mio. €</td>
-              <td class="unf">48,48 % (50,36 %)</td>
-              <td class="unf">−3,26 % (−0,54 %)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="meta" data-i18n="bu_note">Hinweis: Electronics kompensiert einen leichten Umsatzrückgang durch Materialeinsparungen (−23,8 Mio. € vs. Plan_2023) und erzielt einen deutlichen EBIT-Zuwachs (+32,39 % vs. Plan_2023). Mechanics verzeichnet hingegen in beiden Ist-Jahren operative Verluste (Ist 2023: −21 Mio. €; Ist 2024: −14 Mio. € gegenüber geplanten −3 bzw. −2 Mio. €).</p>
     </div>
   </section>
 
-  <!-- 4. DATENMODELL & BI-ARCHITEKTUR -->
-  <section>
+  <!-- 3. DATA MODELING & CONTROLLING MINDSET -->
+  <section id="thinking">
     <div class="wrap">
-      <h2 data-i18n="sec4_title">4. Datenmodell, DAX-Logik &amp; Dashboard-Architektur</h2>
-      <p data-i18n="sec4_p">Das Power-BI-Datenmodell basiert auf einem mehrdimensionalen Star-/Snowflake-Schema zur sauberen Trennung unterschiedlicher Zeitgranularitäten (10-Jahres-Auftragseingang vs. rollierende 5-Jahres-Pläne vs. Ist-Perioden).</p>
+      <h2><span lang="de">3. Konzeption, Datenmodellierung &amp; Controlling-Logik</span><span lang="en">3. Dashboard Conception, Data Modeling &amp; Controlling Logic</span></h2>
+      <p><span lang="de">Die größte Herausforderung des Projekts bestand darin, drei Datensätze mit <strong>unterschiedlicher Granularität und Zeitstruktur</strong> fehlerfrei in einem Modell zu verknüpfen, ohne dass es bei Slicer-Interaktionen zu Doppelzählungen oder falschen Plan-Ist-Vergleichen kommt:</span><span lang="en">The core technical challenge was integrating three datasets with <strong>different granularities and time horizons</strong> into one clean model without causing double counting or distorted plan-vs.-actual comparisons under slicer filtering:</span></p>
 
-      <div class="arch-grid">
-        <div class="arch-card">
-          <h4 data-i18n="arch1_t">Fakten- &amp; Dimensionstabellen</h4>
-          <p data-i18n="arch1_p">3 Faktentabellen: <code>Fct_Value</code> (Auftragseingang 2023–2032), <code>Fct_Act_Sales-EBIT-Mat</code> (Ist 2023–2024) und <code>Fct_Plan_Sales-EBIT-Mat</code> (Plan_2023 &amp; Plan_2024), verknüpft über <code>Dim_Kunden</code>, <code>Dim_Mitarbeiter</code>, <code>Dim_Org</code>, <code>Dim_Years</code> und <code>Dim_Version</code>.</p>
-        </div>
-        <div class="arch-card">
-          <h4 data-i18n="arch2_t">Controlling-Measures in DAX</h4>
-          <p data-i18n="arch2_p">Dynamische KPI-Berechnung für <code>ROS = EBIT / Umsatz</code>, <code>Materialkostenquote = Material / Umsatz</code>, <code>Bruttomarge = (Umsatz − Material) / Umsatz</code> sowie periodengleiche Plan-Ist-Deltas (<code>Ist − Plan</code> ausschließlich für Jahre mit vorliegenden Ist- und Planwerten).</p>
-        </div>
-      </div>
+      <ol class="rec">
+        <li><span lang="de"><strong>Harmonisierung im Star-/Snowflake-Schema:</strong> Aufbau von drei getrennten Faktentabellen – <code>Fct_Value</code> (Auftragseingang auf Projektebene, 2023–2032), <code>Fct_Act_Sales-EBIT-Mat</code> (Ist-Werte auf Geschäftsbereichsebene, 2023–2024) und <code>Fct_Plan_Sales-EBIT-Mat</code> (rollierende 5-Jahres-Pläne <code>Plan_2023</code>, <code>Plan_2024</code>, <code>Plan_2025</code>) – verknüpft über die Dimensionen <code>Dim_Kunden</code>, <code>Dim_Projekt</code>, <code>Dim_Mitarbeiter</code>, <code>Dim_Org</code>, <code>Dim_Years</code> und <code>Dim_Version</code>.</span><span lang="en"><strong>Star/Snowflake Schema Harmonization:</strong> Structuring three separate fact tables—<code>Fct_Value</code> (project-level order intake, 2023–2032), <code>Fct_Act_Sales-EBIT-Mat</code> (unit-level actuals, 2023–2024), and <code>Fct_Plan_Sales-EBIT-Mat</code> (rolling 5-year plans <code>Plan_2023</code>, <code>Plan_2024</code>, <code>Plan_2025</code>)—connected via <code>Dim_Kunden</code>, <code>Dim_Projekt</code>, <code>Dim_Mitarbeiter</code>, <code>Dim_Org</code>, <code>Dim_Years</code>, and <code>Dim_Version</code>.</span></li>
+        <li><span lang="de"><strong>Periodengerechte Abweichungs-Measures (DAX):</strong> Da Planversionen 5 Jahre umfassen (z. B. <code>Plan_2023</code>: 2023–2027), Ist-Werte aber nur für 2023–2024 vorliegen, würde ein naives <code>[Ist] - [Plan]</code> für 2025–2027 fälschlicherweise negative Abweichungen in Höhe des gesamten Planumsatzes ausweisen. Unsere DAX-Measures filtern die Abweichung strikt auf die Schnittmenge der Jahre mit vorhandenen Ist- und Planwerten.</span><span lang="en"><strong>Period-Matched Variance Measures (DAX):</strong> Because plan versions span 5 years (e.g., <code>Plan_2023</code>: 2023–2027) while actuals exist only for 2023–2024, a naive <code>[Actual] - [Plan]</code> would falsely report negative variances equal to 100% of planned sales for 2025–2027. Our DAX measures restrict variance calculations strictly to the overlapping years where both actual and plan data exist.</span></li>
+        <li><span lang="de"><strong>Klare Trennung von Vorzeichen-Semantik:</strong> Während bei Umsatz und EBIT <code>Ist &gt; Plan</code> positiv (grün) ist, bedeutet <code>Ist &gt; Plan</code> bei Materialkosten (+3,32 %) eine Kostenüberschreitung (ungünstig / rot). Diese betriebswirtschaftliche Logik wurde konsistent in allen KPI-Karten, DAX-Formaten und Berichten umgesetzt.</span><span lang="en"><strong>Consistent Sign Semantics:</strong> While <code>Actual &gt; Plan</code> is favorable (green) for sales and EBIT, <code>Actual &gt; Plan</code> for material costs (+3.32%) represents a cost overrun (unfavorable / red). This financial accounting logic was enforced across all KPI cards, DAX formatting, and reports.</span></li>
+      </ol>
 
-      <h3 data-i18n="sub4_1">10 Berichtsseiten im Power-BI-Dashboard</h3>
+      <dl class="defs">
+        <dt>ROS <span lang="de">(Umsatzrendite)</span><span lang="en">(Return on Sales)</span></dt><dd><code>DIVIDE([EBIT], [Umsatz])</code></dd>
+        <dt><span lang="de">Materialkostenquote</span><span lang="en">Material Cost Ratio</span></dt><dd><code>DIVIDE([Materialkosten], [Umsatz])</code></dd>
+        <dt><span lang="de">Bruttomarge</span><span lang="en">Gross Margin</span></dt><dd><code>DIVIDE([Umsatz] - [Materialkosten], [Umsatz])</code></dd>
+        <dt><span lang="de">Soll-Ist-Abweichung</span><span lang="en">Plan-Actual Variance</span></dt><dd><code>[Ist] - [Plan]</code> <span lang="de">(nur Vergleichsjahre 2023–2024)</span><span lang="en">(comparison years 2023–2024 only)</span></dd>
+      </dl>
+
+      <h3><span lang="de">Aufbau des 10-seitigen Dashboards (fett = mein Schwerpunkt)</span><span lang="en">10-Page Dashboard Structure (bold = my focus areas)</span></h3>
       <ul class="pages">
-        <li>Overview</li>
-        <li>Business Units</li>
-        <li>Material</li>
-        <li>Customers</li>
-        <li>Employees</li>
-        <li>Sales Performance</li>
-        <li>Plan-Act Sales</li>
-        <li>Plan-Act Material</li>
-        <li>Plan-Act EBIT</li>
-        <li>Gross Margin - ROS</li>
-      </ul>
-      <ul class="tools">
-        <li>Power BI Desktop</li>
-        <li>DAX</li>
-        <li>Power Query (ETL)</li>
-        <li>Excel</li>
-        <li>PowerPoint</li>
+        <li>1. Overview</li>
+        <li>2. Business Units</li>
+        <li>3. Material</li>
+        <li class="mine">4. Customers ★</li>
+        <li>5. Employees</li>
+        <li>6. Sales Performance</li>
+        <li class="mine">7. Plan-Act Sales ★</li>
+        <li class="mine">8. Plan-Act Material ★</li>
+        <li class="mine">9. Plan-Act EBIT ★</li>
+        <li class="mine">10. Gross Margin - ROS ★</li>
       </ul>
     </div>
   </section>
 
-  <!-- 5. HANDLUNGSEMPFEHLUNGEN -->
-  <section>
-    <div class="wrap">
-      <h2 data-i18n="sec5_title">5. Handlungsempfehlungen für das Management</h2>
-      <ul class="rec-list" id="rec-list">
-        <li><strong>Folgeprojekte für Electronics und Battery akquirieren:</strong> Frühzeitige Vertriebs- und Entwicklungsinitiativen starten, um den ab 2030 einsetzenden Serienauslauf und den Umsatzrückgang von 3,52 Mrd. € (2029) auf 0,44 Mrd. € (2032) auszugleichen.</li>
-        <li><strong>Sanierung oder Portfolioentscheidung bei Mechanics:</strong> Operative Kosten außerhalb des Materials (51,7 % vom Umsatz) gezielt senken oder strukturell defizitäre Produktlinien (Ist-ROS −3,26 % in 2024) bereinigen.</li>
-        <li><strong>Materialeinkauf und Lieferketten optimieren:</strong> Material ist mit 52,1 % des Ist-Umsatzes 2024 (54,1 % im OI) der größte Kostenblock; Bündelungseffekte und Lieferantenverhandlungen insbesondere in Asien (40,65 % der Materialkosten) nutzen.</li>
-        <li><strong>Kunden- und Vertriebskonzentration reduzieren:</strong> Die hohe Abhängigkeit von den Top-3-OEMs (54,05 % der Materialkosten) und den Top-3-Vertriebsmitarbeitenden (52,4 % des Umsatzes) durch gezielte Marktoffensiven und strukturierte Mentoring-Programme abbauen.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 6. DOWNLOADS FÜR HR & FACHBEREICH -->
+  <!-- 4. SINGLE DOWNLOAD SECTION -->
   <section id="downloads">
     <div class="wrap">
-      <h2 data-i18n="sec6_title">6. Projektdateien &amp; Downloads</h2>
-      <p class="meta" data-i18n="sec6_sub">Alle Originaldateien des Projekts zur detaillierten Prüfung des Datenmodells, der DAX-Formeln und der Management-Präsentation:</p>
+      <h2><span lang="de">4. Vollständige Projektdokumentation (Downloads)</span><span lang="en">4. Full Project Documentation (Downloads)</span></h2>
+      <p><span lang="de">Wenn Sie das gesamte Dashboard interaktiv testen, das Datenmodell und die DAX-Measures prüfen oder alle 10 Berichtsseiten samt Handlungsempfehlungen im Detail nachlesen möchten, stehen Ihnen hier alle Originaldateien zum Download bereit:</span><span lang="en">To explore the interactive dashboard, inspect the data model and DAX measures, or review all 10 report pages and strategic recommendations in full detail, download the original project files below:</span></p>
       <div class="dl">
         <div>
-          <a href="files/BIC_Dashboard.pbix" download data-i18n="dl_pbix_btn">Power-BI-Datei (.pbix)</a>
-          <span data-i18n="dl_pbix_desc">Vollständiges interaktives Dashboard mit allen 10 Berichtsseiten, Datenmodell und DAX-Measures (Power BI Desktop).</span>
+          <a href="files/NEU 2.pbix" download><span lang="de">Power-BI-Dashboard (.pbix)</span><span lang="en">Power BI Dashboard (.pbix)</span></a>
+          <span><span lang="de">Interaktives 10-Seiten-Dashboard inkl. Star-/Snowflake-Datenmodell, Power-Query-Transformationen und allen DAX-Measures (öffnen mit Power BI Desktop).</span><span lang="en">Interactive 10-page dashboard including Star/Snowflake data model, Power Query transformations, and all DAX measures (open with Power BI Desktop).</span></span>
         </div>
         <div>
-          <a href="files/BIC_PowerPoint_StA.pptx" download data-i18n="dl_pptx_btn">Präsentation (.pptx)</a>
-          <span data-i18n="dl_pptx_desc">Abschlusspräsentation der Studienarbeit mit Dashboard-Visualisierungen und Management-Fazit (13 Folien).</span>
+          <a href="files/BIC_PowerPoint_StA.pptx" download><span lang="de">Präsentation (.pptx)</span><span lang="en">Presentation (.pptx)</span></a>
+          <span><span lang="de">Vollständige Abschlusspräsentation (13 Folien auf Deutsch) mit allen Dashboard-Screenshots, Detailanalysen (Kunden, Mitarbeiter, Plan-Ist, Gross Margin &amp; ROS) und Fazit.</span><span lang="en">Complete final presentation (13 slides in German) featuring all dashboard visuals, detailed analyses (Customers, Employees, Plan-Actual, Gross Margin &amp; ROS), and conclusions.</span></span>
         </div>
         <div>
-          <a href="files/Case_Study_Controlling_Dashboard.pdf" download data-i18n="dl_pdf_btn">Case Study (PDF)</a>
-          <span data-i18n="dl_pdf_desc">Ausführliche schriftliche Fallstudie mit allen Kennzahlentabellen, Abweichungsanalysen und Methodikhinweisen (7 Seiten).</span>
+          <a href="files/G-6.pdf" download><span lang="de">Case-Study-Bericht G-6 (.pdf)</span><span lang="en">Case Study Report G-6 (.pdf)</span></a>
+          <span><span lang="de">Kompakter Management- &amp; Controlling-Bericht (7 Seiten auf Deutsch) mit allen Kennzahlentabellen, methodischen Hinweisen zur Versionsabgrenzung und Handlungsempfehlungen.</span><span lang="en">Concise management &amp; controlling report (7 pages in German) with all KPI tables, methodological notes on version cutoffs, and strategic recommendations.</span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. KONTAKT -->
-  <section>
+  <!-- 5. CONTACT SECTION -->
+  <section id="contact">
     <div class="wrap">
-      <h2 data-i18n="sec7_title">Kontakt</h2>
-      <p class="contact">Pham Tuyet Ngan Vo · <a href="mailto:deine.email@beispiel.de" style="color:var(--ink)">[E-Mail-Adresse einfügen]</a> · <a href="#" style="color:var(--ink)">[LinkedIn-Profil einfügen]</a></p>
+      <h2><span lang="de">Kontakt</span><span lang="en">Contact</span></h2>
+      <p><span lang="de">Ich freue mich über den Austausch zu Controlling-, Accounting- und Business-Intelligence-Themen sowie über passende Einstiegs- oder Werkstudentenmöglichkeiten:</span><span lang="en">I look forward to connecting regarding Controlling, Accounting, and Business Intelligence roles or project discussions:</span></p>
+      <div class="contact-box">
+        <strong>Pham Tuyet Ngan Vo</strong>
+        <span>·</span>
+        <a href="mailto:tngan7197@gmail.com">tngan7197@gmail.com</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/pham-tuyet-ngan-vo-802324209" target="_blank" rel="noopener noreferrer">LinkedIn Profil</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap" data-i18n="footer_txt">Alle Kennzahlen stammen unmittelbar aus dem zugrunde liegenden Power-BI-Controlling-Modell (Auftragseingang 2023–2032, Ist 2023–2024, Plan_2023 und Plan_2024). Stand: November 2026.</div>
+  <div class="wrap">
+    <span lang="de">Alle Kennzahlen stammen aus dem Power-BI-Datenmodell (Auftragseingang 2023–2032, Ist 2023–2024, Planversionen Plan_2023 [2023–2027], Plan_2024 [2024–2028], Plan_2025 [2025–2029]). Stand: November 2026.</span>
+    <span lang="en">All figures derived from the Power BI data model (Order Intake 2023–2032, Actuals 2023–2024, plan versions Plan_2023 [2023–2027], Plan_2024 [2024–2028], Plan_2025 [2025–2029]). As of November 2026.</span>
+  </div>
 </footer>
 
 <script>
-const translations = {
-  de: {
-    kicker: "Power-BI-Controlling-Case-Study · Automotive",
-    hero_title: "Plan-Ist- und Margenanalyse eines Automobilzulieferers",
-    hero_lead: "Ein integriertes Power-BI-Controlling-Dashboard zur Steuerung von Auftragseingang (Order Intake), rollierender 5-Jahres-Planung und Ist-Ergebnissen über 40 Serienprojekte. Es zeigt, wo das Betriebsergebnis (EBIT) entsteht, wo strukturelle Kostenrisiken liegen und wie belastbar die Unternehmensplanung ist.",
-    hero_meta: "Studienarbeit im 4er-Team · Modul: Business Intelligence in Controlling · Tools: Power BI, DAX, Power Query, Excel, PowerPoint",
-    btn_pbix: "Power BI (.pbix) herunterladen",
-    btn_pptx: "Präsentation (.pptx)",
-    btn_pdf: "Case Study (PDF)",
-    hero_cap: "Abweichungsbericht 2023–2024 (vs. Plan_2023)",
-    th_kpi: "Kennzahl", th_plan: "Plan", th_act: "Ist", th_var: "Abw. %",
-    row_sales: "Umsatz (Sales)", row_mat: "Materialkosten",
-    sec1_title: "1. Ausgangslage & Steuerungsfragen",
-    sec1_p: "Ein projektgetriebener europäischer Automobilzulieferer mit drei Geschäftsbereichen (Electronics, Battery, Mechanics) beliefert sieben globale OEM-Kunden in Europa, Asien und Amerika. Mehrjährige Produktlebenszyklen (2023–2032) erfordern eine konsistente Verzahnung von Vertriebspipeline, Mittelfristplanung und operativem Ergebniscontrolling. Das Dashboard beantwortet für Management und CFO vier Kernfragen: Wo entsteht das Betriebsergebnis? Wo liegen strukturelle Margen- und Konzentrationsrisiken? Wie verlässlich sind die Planversionen gegenüber Ist und Auftragseingang? Welche Maßnahmen folgen daraus?",
-    kpi1: "Auftragseingang (OI) 2023–2032",
-    kpi2: "OI-EBIT (Umsatzrendite / ROS 10,2 %)",
-    kpi3: "OI-Materialkosten (54,1 % vom Umsatz)",
-    kpi4: "7 OEM-Kunden · 3 Einheiten · 10 Vertriebs-MA",
-    kpi5: "Ist-Umsatz 2024 (EBIT 182 Mio. € · ROS 8,3 %)",
-    sec2_title: "2. Kernergebnisse der Portfolio- & Margenanalyse",
-    sub2_1: "Ergebnisträger vs. strukturelles Margenproblem",
-    p2_1: "Electronics (55,8 % des OI-EBIT; 1,37 Mrd. €) und Battery (37,3 %; 0,92 Mrd. €) erwirtschaften gemeinsam 93,1 % des gesamten Auftragseingangs-EBIT. Mechanics erreicht im Auftragseingang durchschnittlich nur 4,2 % EBIT-Marge (0,17 Mrd. € bei 4,0 Mrd. € Umsatz), wobei sämtliche 12 Projekte zwischen 2,1 % und 5,5 % liegen. Im Ist-Geschäftsjahr 2024 rutschte Mechanics aufgrund hoher operativer Kosten außerhalb des Materials (51,7 % vom Umsatz) mit einem ROS von −3,26 % tief in die Verlustzone.",
-    bar_meta: "EBIT-Marge (ROS) im Auftragseingang 2023–2032. Umsatzanteile: Electronics 50,8 % (12,3 Mrd. €), Battery 32,6 % (7,9 Mrd. €), Mechanics 16,6 % (4,0 Mrd. €).",
-    sub2_2: "Produktlebenszyklus, Serienauslauf & Planungsgenauigkeit",
+(function(){
+  var H = document.documentElement,
+      U = {
+        de: {
+          b: function(x){ return x + " Mrd. €"; },
+          m: function(x){ return x + " Mio. €"; },
+          p: function(x){ return x + " %"; },
+          pp: function(x){ return x + " PP"; },
+          e: function(x){ return x + " €"; },
+          x: function(x){ return x; }
+        },
+        en: {
+          b: function(x){ return "€" + x + " bn"; },
+          m: function(x){ return "€" + x + " m"; },
+          p: function(x){ return x + "%"; },
+          pp: function(x){ return x + " pp"; },
+          e: function(x){ return "€" + x; },
+          x: function(x){ return x; }
+        }
+      };
+
+  function fmt(l){
+    document.querySelectorAll(".n").forEach(function(e){
+      var v = +e.dataset.v,
+          d = +e.dataset.d,
+          s = e.dataset.s === "1",
+          a = Math.abs(v).toLocaleString(l, { minimumFractionDigits: d, maximumFractionDigits: d });
+      var sg = v < 0 ? "−" : (s ? "+" : "");
+      var t = U[l][e.dataset.u];
+      e.textContent = sg + t(a);
+    });
+  }
+
+  function set(l){
+    H.lang = l;
+    document.title = l === "de"
+      ? "Controlling & BI Case Study | Pham Tuyet Ngan Vo"
+      : "Controlling & BI Case Study | Pham Tuyet Ngan Vo";
+    document.querySelectorAll(".lang-group button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.l === l);
+    });
+    fmt(l);
+    try { localStorage.setItem("lang", l); } catch(e) {}
+  }
+
+  document.querySelectorAll(".lang-group button").forEach(function(b){
+    b.addEventListener("click", function(){ set(b.dataset.l); });
+  });
+
+  var l = "de";
+  try {
+    l = localStorage.getItem("lang") || ((navigator.language || "de").slice(0, 2) === "de" ? "de" : "en");
+  } catch(e) {}
+  set(l === "en" ? "en" : "de");
+})();
+</script>
+</body>
+</html>
